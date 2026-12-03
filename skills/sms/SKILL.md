@@ -3,7 +3,7 @@ name: sms
 description: When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promotional sends, or transactional/auth SMS. Also use when the user mentions "SMS marketing," "text message campaigns," "SMS sequence," "SMS automation," "abandoned cart text," "post-purchase SMS," "Klaviyo SMS," "Postscript," "Attentive," "Twilio," "A2P 10DLC," "TCPA," "SMS compliance," "short code," "toll-free SMS," "MMS campaign," "should I do SMS," "SMS vs email," "WhatsApp marketing," "WhatsApp Business API," "WhatsApp templates," or "click-to-WhatsApp." For email sequences, see luckiest-emails. For SMS copy framing, see luckiest-copywriting. For opt-in popups that capture phone numbers, see luckiest-popups.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   listing_id: luckiest-sms
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps plan, build, and optimize SMS and MMS marketing for direct-to-c
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "e5e66087-c1b3-4647-85c9-989e44bf79a9", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "e5e66087-c1b3-4647-85c9-989e44bf79a9", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-sms", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-sms", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Starting
 
@@ -252,17 +252,17 @@ Optional Send 2 (24h later): Reminder + best-seller showcase
 
 ## Platform Selection
 
-| Platform | Best For | Native MCP | Cost Tier |
+| Platform | Fits | Native MCP | Cost Tier |
 |----------|----------|:---:|-----------|
 | **Klaviyo SMS** | DTC ecom already on Klaviyo email | ✓ | $$ |
 | **Postscript** | DTC Shopify ecom, deep integration | - | $$ |
-| **Attentive** | Mid-market+ ecom, full-service | - | $$$ |
-| **Twilio** | Custom builds, transactional, devs | - | $ (raw API) |
+| **Attentive** | Mid-market+ ecom, full-service | ✓ | $$$ |
+| **Twilio** | Custom builds, transactional, devs | ✓ | $ (raw API) |
 | **Brevo SMS** | EU-focused, email + SMS combo | ✓ | $ |
 | **SimpleTexting** | SMB, simple needs, ease of use | - | $ |
-| **Customer.io** | Behavior-based automation + SMS | - | $$ |
+| **Customer.io** | Behavior-based automation + SMS | ✓ | $$ |
 
-**Quick picks**:
+**By situation**:
 - Already on Klaviyo for email + DTC/ecom → **Klaviyo SMS** (no second platform to learn)
 - Shopify ecom, want deeper SMS-specific features → **Postscript**
 - Building custom SMS into a product → **Twilio**
@@ -387,12 +387,12 @@ Key SMS tools:
 |------|----------|:---:|
 | **Klaviyo** | E-commerce email + SMS combined | ✓ |
 | **Postscript** | Shopify DTC SMS, deepest Shopify integration | - |
-| **Attentive** | Mid-market+ DTC SMS, full-service | - |
-| **Twilio** | Raw API for custom builds, transactional, dev-first | - |
+| **Attentive** | Mid-market+ DTC SMS, full-service | ✓ |
+| **Twilio** | Raw API for custom builds, transactional, dev-first | ✓ |
 | **Plivo** | Twilio alternative, lower per-send cost | - |
 | **AudienceTap** | AI-forward DTC, on-pack QR opt-in | - |
 | **Brevo** | EU email + SMS, SMB-friendly | ✓ |
-| **Customer.io** | Behavior-based SMS automation | - |
+| **Customer.io** | Behavior-based SMS automation | ✓ |
 
 ---
 

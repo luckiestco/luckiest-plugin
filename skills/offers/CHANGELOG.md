@@ -1,5 +1,9 @@
 # Changelog — luckiest-offers
 
+## 1.2.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.
+
 ## 1.1.1 — 2026-10-21
 From coreyhaines31/marketingskills at 06d647e (issue #213, MIT).
 - Lift projection multiplies stacked lifts and asks for a test of the combined offer.

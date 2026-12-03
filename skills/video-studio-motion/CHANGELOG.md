@@ -1,5 +1,9 @@
 # Changelog — luckiest-video-studio-motion
 
+## 1.4.0 — 2026-11-26
+
+- Added a "Choreograph the group" rule: cast elements by role, one entrance per container, uneven stagger, sequence only when order carries meaning. From emilkowalski/skills choreograph at c8a7962 (MIT).
+
 ## 1.3.1 — 2026-10-16
 
 - Transform rule now covers shadows (`drop-shadow` over `box-shadow`), tweening transforms directly instead of an inherited CSS variable, and no `transition: all`. From emilkowalski/skills animation-performance at 2d22863 (MIT).

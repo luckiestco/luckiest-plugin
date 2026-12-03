@@ -1,5 +1,9 @@
 # Changelog — luckiest-copy-editing
 
+## 1.4.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.
+
 ## 1.3.0 — 2026-10-21
 From coreyhaines31/marketingskills at 06d647e (issue #213, MIT).
 - Pick the edit mode before editing. A point edit skips the Seven Sweeps and returns only the changed lines. New point-edit eval.

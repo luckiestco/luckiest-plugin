@@ -1,5 +1,9 @@
 # Changelog — luckiest-ad-creative
 
+## 1.8.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Generative tools reference lists options by need instead of ranking vendors.
+
 ## 1.7.0 — 2026-11-12
 From coreyhaines31/marketingskills at 17772c7 (issue #232, MIT).
 

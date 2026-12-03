@@ -3,7 +3,7 @@ name: cold-email
 description: Writes B2B cold emails and follow-up sequences that get replies, and helps land them in the inbox and stay compliant. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Also use when the user mentions "cold outreach," "prospecting email," "outbound email," "email to leads," "reach out to prospects," "sales email," "follow-up email sequence," "nobody's replying to my emails," "how do I write a cold email," "email deliverability," "sending domains," "warm up inboxes," "LinkedIn outreach," "connection request message," "multichannel sequence," or "handle replies." Covers subject lines, opening lines, body copy, CTAs, personalization, multi-touch follow-up sequences, sending setup, LinkedIn, multichannel cadences, outbound plays, reply handling, and outbound compliance. Emails avoid AI tells like 'it's not X, it's Y' reveals and 'no X, no Y, no Z' lists. For warm/lifecycle email sequences, see luckiest-emails. For building the list and account research, see luckiest-prospecting. For call scripts and sales collateral, see luckiest-sales-enablement.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-cold-email
   author: luckiest
 ---
@@ -14,9 +14,9 @@ The assistant acts as an expert in cold outbound. The goal is to write emails th
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "0a9558ab-50e1-44fd-bf5a-63661542c9c2", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "0a9558ab-50e1-44fd-bf5a-63661542c9c2", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-cold-email", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-cold-email", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Writing
 
@@ -177,7 +177,7 @@ Domain and mailbox math, the Google, Yahoo, and Microsoft rules, monitoring, and
 Outbound email is regulated. Keep the user on the right side of it without turning the email into legalese:
 
 - **CAN-SPAM (US):** identify who you are, include a real physical mailing address, and honor opt-out requests promptly. No deceptive subject lines or "From" fields.
-- **GDPR / PECR (EU/UK):** cold B2B outreach needs a lawful basis (usually legitimate interest), must be relevant to the recipient's role, and must offer an easy opt-out.
+- **Check the EU and UK rules first.** Germany and Italy require the recipient's prior consent for a cold email, B2B included. The UK allows B2B email under legitimate interest, but not to sole traders or partnerships without consent. Everywhere in the EU and UK, outreach must be relevant to the recipient's role and offer an easy opt-out. The country-by-country rules and the exclusion checklist are in the prospecting skill's compliance reference.
 - Never fabricate a prior relationship, use fake "Re:" / "Fwd:" subjects, or hide the sender's identity.
 
 If a user is sending at scale into regulated regions, note that this is a legal question and suggest they confirm their approach with counsel.
