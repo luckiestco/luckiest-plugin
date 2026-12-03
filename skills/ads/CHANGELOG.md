@@ -1,5 +1,9 @@
 # Changelog — luckiest-ads
 
+## 1.5.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Weekly readout is one minute; fixed a link to a reference we do not carry.
+
 ## 1.4.0 - 2026-11-04
 - New sub-skill: luckiest-usertest walks the funnel with blind personas before ad spend (Before Starting, step 4).
 

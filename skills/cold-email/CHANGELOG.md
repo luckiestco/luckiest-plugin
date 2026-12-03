@@ -1,5 +1,9 @@
 # Changelog — luckiest-cold-email
 
+## 1.4.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Corrected the EU and UK rule: Germany and Italy need prior consent even for B2B cold email.
+
 ## 1.3.0 — 2026-10-16
 From coreyhaines31/marketingskills at 1efedbc (issue #174, MIT).
 

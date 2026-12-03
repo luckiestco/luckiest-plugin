@@ -1,5 +1,9 @@
 # Changelog — luckiest-customer-research
 
+## 1.4.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Persona minimum is 5 independent data points (10 is better).
+
 ## 1.3.0 — 2026-11-01
 - Optional Laya tagging: `scripts/triage.py` tags reviews, tickets and survey answers locally (intent, refund, frustration, urgency, churn risk) when the user prefers Laya (`{"laya": true}` or `LUCKIEST_LAYA=1`). Exit 2 means skip it; the skill works as before without Laya.
 

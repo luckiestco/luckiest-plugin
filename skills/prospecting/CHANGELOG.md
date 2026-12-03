@@ -1,5 +1,9 @@
 # Changelog — luckiest-prospecting
 
+## 1.5.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added gap plays, subprocessor lists, podcast appearances, and org-shape signals to the signal plays reference.
+
 ## 1.4.0 — 2026-11-12
 From coreyhaines31/marketingskills at 17772c7 (issue #232, MIT).
 

@@ -1,5 +1,15 @@
 # Changelog — luckiest-coder-brainstorming
 
+## 1.7.0 — 2026-11-26
+Upstream port: obra/superpowers v7.0.2 (22f0b46, MIT) brainstorming tuning.
+
+### Changed
+- Ask a question only when the answer changes what gets built; otherwise state the call as a proposal and move on.
+- First message asks why when unstated, sketches named choices with a pick, or ends with the short design when there is one sensible way.
+- Do recon instead of offering it, sketch in text before offering the visual companion, and pick a spec location instead of asking.
+- Never reopen what the user already decided.
+- `start-server.sh` makes `--project-dir` absolute before changing directory.
+
 ## 1.6.0 — 2026-11-18
 Upstream port: ideas from Tencent/LoopForge (MIT).
 

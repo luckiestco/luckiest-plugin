@@ -1,5 +1,9 @@
 # Changelog — luckiest-analytics
 
+## 1.3.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.
+
 ## 1.2.1 — 2026-10-23
 - Removed dead `tools/` registry and integration links. The tool table keeps names, use cases, and MCP availability.
 

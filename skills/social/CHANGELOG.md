@@ -1,5 +1,9 @@
 # Changelog — luckiest-social
 
+## 1.6.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added the Chinese platforms reference.
+
 ## 1.5.0 — 2026-11-01
 - Optional Laya comment sorting: `scripts/laya_tag.py --preset moderation` tags spam, toxic, threat and harassment before replies are drafted. The user still decides and publishes; skipped when Laya is off (exit 2).
 

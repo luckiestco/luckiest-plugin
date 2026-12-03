@@ -1,3 +1,9 @@
+## 0.1.74 — 2026-12-03 (npm luckiest-co 1.0.75)
+
+- Upstream marketingskills (#279): 28 skills bumped a minor version. prospecting 1.5.0 (gap plays, subprocessor lists, podcast and org-shape signals), cold-email 1.4.0 (Germany and Italy need prior consent for B2B cold email), new references in public-relations, social and video.
+- coder-brainstorming 1.7.0: superpowers 7.0.2 brainstorming tuning (ask only when it changes the build, why first, short design when one way fits) and an absolute `--project-dir` in start-server.sh. video-studio-motion 1.4.0: choreography rule from emilkowalski/skills.
+- Skills carry the plugin copy of the same changes. luckiest-trends (#283) is unchanged.
+
 ## 0.1.73 — 2026-11-18 (npm luckiest-co 1.0.74)
 
 - coder 1.4.0, coder-writing-plans 1.4.0, coder-subagent-driven-development 1.4.0, coder-brainstorming 1.6.0: LoopForge (MIT) ports. Size triage with a small-change path, allowed-files scope gate in the task reviewer, budgeted explorer, handoff card after the spec.

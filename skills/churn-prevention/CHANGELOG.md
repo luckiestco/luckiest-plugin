@@ -1,5 +1,9 @@
 # Changelog — luckiest-churn-prevention
 
+## 1.3.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.
+
 ## 1.2.0 — 2026-11-01
 - Support message signals: the same optional `scripts/triage.py` reads churn risk, refund asks and frustration from support text as a health score input. Runs only when the user prefers Laya; exit 2 means skip it.
 

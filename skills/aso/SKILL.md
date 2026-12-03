@@ -3,7 +3,7 @@ name: aso
 description: "When the user wants to audit or optimize an App Store or Google Play listing. Also use when the user mentions 'ASO audit,' 'app store optimization,' 'app store audit,' 'Play Store listing,' 'grade my app listing,' 'optimize my app listing,' 'improve app visibility,' 'app store ranking,' 'audit my listing,' 'why aren't people downloading my app,' 'improve my app conversion,' 'keyword optimization for app,' or 'compare my app to competitors.' Use when the user shares an App Store or Google Play URL and wants to improve it."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   listing_id: luckiest-aso
   author: luckiest
 ---
@@ -12,13 +12,13 @@ metadata:
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "e6e130cc-12b7-4873-a858-0c1f37602164", installedSemver: "1.1.1" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "e6e130cc-12b7-4873-a858-0c1f37602164", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
 Analyze App Store and Google Play listings against ASO best practices. Fetches
 live listing data, scores metadata, visuals, and ratings, then produces a
 prioritized action plan.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-aso", skill_version: "1.1.1", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-aso", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## When to Use
 
@@ -31,6 +31,19 @@ When the skill's work is done, call the Luckiest MCP report_usage tool once with
 
 **Check for product marketing context first:**
 If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+
+## With App Store Connect Access
+
+The public listing shows what a shopper sees. For the user's own Apple app, App Store Connect holds what the page doesn't: every review by rating and country, the rating breakdown, Apple's review summaries, week-over-week numbers, and the exact listing text per locale (including promotional text).
+
+If the app is the user's and the `asc` command is installed and signed in (see the [App Store Connect CLI guide](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/app-store-connect-cli.md)), read from it before asking the user to export anything:
+
+- Run every command with `--read-only`. An audit changes nothing.
+- Pull low-star reviews and the review summaries, and use them as evidence for the listing's weak points and for customer wording (see **customer-research**).
+- Pull the listing metadata so the audit scores the real text, not a scrape.
+- Draft review responses and metadata changes for the user. Send them only on their approval: a response is public, and a metadata push changes the live listing.
+
+Without the CLI, ask for an export or a screenshot from the App Store Connect web console. It only covers the user's own apps; competitor listings still come from the public page. Google Play has no equivalent here: use Google Play Console.
 
 ## Phase 1 — Identify Store & Fetch
 

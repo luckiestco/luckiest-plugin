@@ -1,5 +1,9 @@
 # Changelog — luckiest-public-relations
 
+## 1.3.0 — 2026-12-03
+
+- From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added the press releases reference.
+
 ## 1.2.0 — 2026-10-08
 Upstream sync with coreyhaines31/marketingskills dda3841 (issue #112).
 
