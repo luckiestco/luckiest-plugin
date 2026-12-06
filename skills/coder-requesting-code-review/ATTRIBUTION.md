@@ -24,3 +24,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+---
+
+The risk plan, file groups, fact-check filter, path-scoped project rules,
+pre-merge decisions, effort levels, and language checklists are ideas from
+open-code-review (https://github.com/alibaba/open-code-review, pinned 22cfc246),
+Copyright 2026 alibaba/open-code-review Contributors, used under the Apache
+License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Rewritten in our
+own words. No code or prompt text copied.

@@ -1,3 +1,7 @@
+## 0.1.75 — 2026-12-06 (npm luckiest-co 1.0.76)
+
+- coder-requesting-code-review 1.2.0: open-code-review (Apache-2.0) ports. Risk plan first, file groups with a pass per file, pre-merge decisions, effort levels, fact-check filter, `.luckiest/review-rules.md` path rules, and five language checklists.
+
 ## 0.1.74 — 2026-12-03 (npm luckiest-co 1.0.75)
 
 - Upstream marketingskills (#279): 28 skills bumped a minor version. prospecting 1.5.0 (gap plays, subprocessor lists, podcast and org-shape signals), cold-email 1.4.0 (Germany and Italy need prior consent for B2B cold email), new references in public-relations, social and video.

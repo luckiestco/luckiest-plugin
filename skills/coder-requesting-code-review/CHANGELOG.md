@@ -1,5 +1,15 @@
 # Changelog — luckiest-coder-requesting-code-review
 
+## 1.2.0 — 2026-12-06
+Upstream port: ideas from alibaba/open-code-review (Apache-2.0).
+
+### Added
+- Reviewer writes a risk plan first, groups changed files and gives every file its own pass, and ends with pre-merge decisions (required fix, acceptance check, owner choice).
+- Effort levels: low, medium (default), high set 1 to 3 review rounds.
+- Fact-check filter: drop a finding only when the diff proves it wrong.
+- Project rules from `.luckiest/review-rules.md`, matched by path.
+- Language checklists in `references/review-checklists/` (default, TS/JS, Python, SQL, GitHub workflows).
+
 ## 1.1.1 — 2026-10-16
 
 - BASE_SHA example uses `cut` instead of `awk` (from obra/superpowers at bb92a77 (v7.0.0, MIT)).
