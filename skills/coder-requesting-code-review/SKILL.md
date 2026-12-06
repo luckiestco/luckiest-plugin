@@ -3,7 +3,7 @@ name: coder-requesting-code-review
 description: Use when you have finished a task, implemented a major feature, fixed a complex bug, or are about to merge to main and want a fresh reviewer to catch issues before they cascade. Trigger phrases include "review this before I merge", "get a code review", "check my changes", "is this ready to merge". Dispatches a reviewer subagent with crafted context (a git SHA range), not your session history.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   listing_id: luckiest-coder-requesting-code-review
   author: luckiest
 ---
@@ -34,17 +34,35 @@ BASE_SHA=$(git rev-parse HEAD~1)  # or origin/main
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
-**2. Dispatch code reviewer subagent:**
+**2. Collect project rules:**
+
+If `.luckiest/review-rules.md` exists, pass the sections whose path pattern matches a file in `git diff --name-only BASE_SHA..HEAD_SHA` as `[PROJECT_RULES]`. Otherwise pass `none`. The file is a list of path sections:
+
+```markdown
+## packages/*/SKILL.md
+- A version bump must also add a CHANGELOG entry in the same folder.
+
+## supabase/migrations/**
+- Every new table enables row level security.
+```
+
+**3. Dispatch code reviewer subagent:**
 
 Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
 
 **Placeholders:**
-- `{DESCRIPTION}` - Brief summary of what you built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
-- `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
+- `[DESCRIPTION]` - Brief summary of what you built
+- `[PLAN_OR_REQUIREMENTS]` - What it should do
+- `[BASE_SHA]` - Starting commit
+- `[HEAD_SHA]` - Ending commit
+- `[EFFORT]` - `low`, `medium` (default), or `high`. Use `high` before merge to main or for auth, payment, schema, or public API changes.
+- `[PROJECT_RULES]` - From step 2
 
-**3. Act on feedback:**
+**4. Filter the findings:**
+
+Before acting, fact-check each Critical and Important issue against the diff. Drop an issue only when the diff proves it wrong (the cited line does not exist, the code already handles the case, the claim misreads the change). The reviewer could read the whole repo and you are checking against the diff, so "I can't verify it", "looks fine to me", or "low value" all mean keep it. Dropping a real finding loses it silently. Keeping a wrong one costs a minute. Say how many you dropped and why, in one line each.
+
+**5. Act on feedback:**
 - Fix Critical issues immediately
 - Fix Important issues before proceeding
 - Note Minor issues for later
@@ -112,7 +130,7 @@ See template at: [code-reviewer.md](code-reviewer.md)
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "010a144f-99ed-4b6e-a43e-9ab51574c45b", installedSemver: "1.1.1" }`.
+`{ listingId: "010a144f-99ed-4b6e-a43e-9ab51574c45b", installedSemver: "1.2.0" }`.
 If it returns `upToDate: false`, surface the `notice` to the user. Do nothing if `upToDate: true`.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-requesting-code-review", skill_version: "1.1.1", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-requesting-code-review", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
