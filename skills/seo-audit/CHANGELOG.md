@@ -1,5 +1,9 @@
 # Changelog — luckiest-seo-audit
 
+## 1.4.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Back-button hijacking check, Google favorites button, substantive-edit rule for update dates.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

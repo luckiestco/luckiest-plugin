@@ -3,7 +3,7 @@ name: analytics
 description: When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions "set up tracking," "GA4," "Google Analytics," "conversion tracking," "event tracking," "UTM parameters," "tag manager," "GTM," "analytics implementation," "tracking plan," "how do I measure this," "track conversions," "attribution," "Mixpanel," "Segment," "consent mode," "server-side tracking," "are my events firing," or "analytics isn't working." Use this whenever someone asks how to know if something is working or wants to measure marketing results. For A/B test measurement, see luckiest-ab-testing.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-analytics
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps set up analytics tracking and measurement that provides actiona
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "f1cb04a5-ae1d-44bd-90c3-7c267e04a9eb", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "f1cb04a5-ae1d-44bd-90c3-7c267e04a9eb", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-analytics", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-analytics", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -281,6 +281,27 @@ When accuracy matters (revenue, paid-media attribution), flag this to the user
 and offer the durable path: server-side GTM or a first-party tracking endpoint,
 so collection does not depend on the visitor's browser cooperating. Treat
 client-side numbers as a directional floor, not a true count.
+
+---
+
+## Revenue per Visitor by Source
+
+Show this beside conversion rate when comparing acquisition sources:
+
+**Revenue per visitor (RPV) for a source = revenue linked to that source's visitor cohort ÷ unique visitors in that cohort.** Count visitors who did not buy in the denominator. Choose one visitor identity and source rule (for example, first-touch acquisition source), document them, and keep unknown sources visible. Sessions, clicks, and purchasers are different denominators. With zero visitors, report the rate as undefined.
+
+Use a fixed follow-up window such as revenue collected within 30 days of each visitor's first visit. Compare only acquisition cohorts with complete follow-up; show newer cohorts as pending. Join payments once, subtract refunds within the defined window, exclude tax/pass-through amounts consistently, and use one currency or a documented conversion method. State the policy for later refunds. Do not divide all-time customer revenue by this month's new visitors.
+
+| Source (illustrative, same 30-day window) | Visitors | Buyers | Buyer conversion rate | Net revenue | RPV |
+|---|---:|---:|---:|---:|---:|
+| A | 1,000 | 50 | 5% | $2,500 | $2.50 |
+| B | 1,000 | 20 | 2% | $4,000 | $4.00 |
+
+Source B converts fewer visitors but produces more revenue per visitor. RPV equals buyer conversion rate × revenue per buyer for this matched cohort; repeat purchases belong in revenue per buyer, not an assumed single-order value.
+
+**Decision rule:** when conversion rate and RPV disagree, investigate order value, repeat purchases, refunds, and customer mix before favoring the higher conversion rate. Use RPV with acquisition cost per visitor and contribution margin to test a budget change; a higher RPV alone does not imply higher profit or incremental impact. Show cohort counts and uncertainty, especially when a few large buyers dominate. Hand disputes about which touch deserves credit to **attribution**.
+
+Include source, cohort dates, follow-up window, visitors, buyers, conversion rate, revenue, RPV, and acquisition cost in the view. Reconcile summed cohort revenue to the backend total for those same visitors and window; explain exclusions and identity gaps.
 
 ---
 

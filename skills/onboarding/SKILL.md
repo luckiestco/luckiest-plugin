@@ -3,7 +3,7 @@ name: onboarding
 description: Optimizes post-signup onboarding, user activation, first-run experience, and time-to-value so signups turn into retained users. Use when the user mentions "onboarding flow," "activation rate," "user activation," "first-run experience," "empty states," "onboarding checklist," "aha moment," "new user experience," "users aren't activating," "nobody completes setup," "low activation rate," "users sign up but don't use the product," "time to value," "first session experience," "trial-to-paid conversion," "free trial activation," "reverse trial," "app onboarding screens," or "permission priming." Use whenever users are signing up but not sticking around. For signup/registration optimization, see luckiest-signup. For ongoing email sequences, see luckiest-emails.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   listing_id: luckiest-onboarding
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps users reach their "aha moment" as fast as possible and build ha
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "a3341473-15c3-47d4-ba95-f5954e76e294", installedSemver: "1.1.1" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "a3341473-15c3-47d4-ba95-f5954e76e294", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-onboarding", skill_version: "1.1.1", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-onboarding", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -41,6 +41,8 @@ Focus first session on one successful outcome. Save advanced features for later.
 
 ### 3. Do, Don't Show
 Interactive > Tutorial. Doing the thing > Learning about the thing.
+
+**Default to no product tour.** Use an actionable empty state, one dismissible in-context prompt for the next useful action, and a short checklist tied to the activation event. Add a tour only when user evidence shows a specific obstacle and a test shows the tour helps people reach value.
 
 ### 4. Progress Creates Motivation
 Show advancement. Celebrate completions. Make the path visible.
@@ -102,12 +104,13 @@ For collaborative B2B products, a single user reaching value is often not real a
 
 **When to use:**
 - Multiple setup steps required
-- Product has several features to discover
+- Several actions are needed to reach the activation event
 - Self-serve B2B products
 
 **Best practices:**
 - 3-7 items (not overwhelming)
 - Order by value (most impactful first)
+- Mark progress from completed product actions; do not count reading tour slides as activation
 - Start with quick wins
 - Progress bar/completion %
 - Celebration on completion
@@ -125,11 +128,14 @@ Empty states are onboarding opportunities, not dead ends.
 
 ### Tooltips and Guided Tours
 
-**When to use:** Complex UI, features that aren't self-evident, power features users might miss
+**Default:** skip an automatic modal tour. Complexity alone is not evidence that a tour is needed. Start with the empty state and one in-context prompt at the point of action; reveal the next prompt after that action, rather than stacking overlays.
+
+**When to break the default:** usability sessions, support patterns, or funnel data identify a concrete step that users cannot complete with contextual help. Test a short, optional tour against the simpler flow. Keep it only if it improves activation or time to value without harming later retention; tour completion alone is not a win. With small samples, label the evidence uncertain and continue observing.
 
 **Best practices:**
 - Max 3-5 steps per tour
 - Dismissable at any time
+- User-invoked or shown at the relevant obstacle; do not block the first useful action
 - Don't repeat for returning users
 
 ---

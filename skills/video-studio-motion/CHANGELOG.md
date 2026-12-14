@@ -1,5 +1,9 @@
 # Changelog — luckiest-video-studio-motion
 
+## 1.5.0 — 2026-12-14
+
+- From emilkowalski/skills (64eb3de to f2a50de, MIT): "No layout shift" rules in references/ui-demo.md, adapted from fix-layout-shift.
+
 ## 1.4.0 — 2026-11-26
 
 - Added a "Choreograph the group" rule: cast elements by role, one entrance per container, uneven stagger, sequence only when order carries meaning. From emilkowalski/skills choreograph at c8a7962 (MIT).

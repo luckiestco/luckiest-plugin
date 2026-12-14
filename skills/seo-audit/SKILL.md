@@ -3,7 +3,7 @@ name: seo-audit
 description: When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," "SEO health check," "my traffic dropped," "lost rankings," "not showing up in Google," "site isn't ranking," "Google update hit me," "page speed," "core web vitals," "crawl errors," "indexing issues," "stuck on page 2," "striking distance keywords," "title tag rewrite," "low CTR," "local SEO," "Google Business Profile," or "map pack." Use this even if the user just says something vague like "my SEO is bad" or "help with SEO" — start with an audit. For building pages at scale to target keywords, see luckiest-programmatic-seo. For adding structured data, see luckiest-schema. For AI search optimization, see luckiest-ai-seo.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-seo-audit
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps identify SEO issues and provide actionable recommendations to i
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "eb3e5efe-31ff-46bc-9aea-0df6bb2afc36", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "eb3e5efe-31ff-46bc-9aea-0df6bb2afc36", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-seo-audit", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-seo-audit", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -171,6 +171,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 - Valid SSL certificate
 - No mixed content
 - HTTP → HTTPS redirects
+- **Back-button hijacking:** from a controlled referring page, open key landing pages and ad-destination URLs with representative campaign parameters; press Back immediately and after normal interaction. Confirm it returns to the prior page without forced history entries, redirects, or an unexpected interstitial. Test desktop and mobile with third-party tags active; inspect history/navigation handlers if it fails. Do not generate paid ad clicks for this check. Distinguish normal in-app route history from trapping the visitor. Google's [malicious-practices policy](https://developers.google.com/search/docs/essentials/spam-policies#malicious-practices) covers this behavior, including when a third-party advertising script causes it.
 - HSTS header (bonus)
 
 ### URL Structure
@@ -383,7 +384,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 - Comprehensive coverage of topic
 - Answers follow-up questions
 - Better than top-ranking competitors
-- Updated and current
+- Facts and examples current; flag date-only freshness bumps. Change the visible update date and `dateModified` only for substantive content edits, preserve the original `datePublished`, and keep equivalent visible and structured dates consistent. A year swap, typo fix, rebuild, or redeploy alone does not qualify. See [Google's people-first](https://developers.google.com/search/docs/fundamentals/creating-helpful-content#avoid-creating-search-engine-first-content) and [byline-date guidance](https://developers.google.com/search/docs/appearance/publication-dates).
 
 ### User Engagement Signals
 
@@ -413,9 +414,9 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 ### Content/Blog Sites
 - Outdated content not refreshed
 - Keyword cannibalization
-- No topical clustering
-- Poor internal linking
+- No topical clustering or poor internal linking
 - Missing author pages
+- **Optional reader distribution:** for eligible news/blog domains or subdomains, check Google's [favorites tool and button guidance](https://developers.google.com/search/docs/appearance/favorites), then offer an "Add to favorites" button or supported deeplink. Favorites replaced Preferred Sources branding in December 2026; use the current label and verify the site appears in the tool first. Existing standard buttons update automatically. This personalizes Top Stories and supporting AI Mode/AI Overviews links for readers who select the site; AI eligibility requires inclusion in Search generative AI features. It is not a general ranking boost. A missing button is an opportunity, not an SEO defect.
 
 ### Multilingual / Multi-Regional Sites
 - Hreflang errors (missing return tags, invalid codes, no self-reference)
