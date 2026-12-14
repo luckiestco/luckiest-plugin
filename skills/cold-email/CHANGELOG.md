@@ -1,5 +1,9 @@
 # Changelog — luckiest-cold-email
 
+## 1.5.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Gmail third-party Send As retirement (January 2027): sender migration and pre-send tests.
+
 ## 1.4.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Corrected the EU and UK rule: Germany and Italy need prior consent even for B2B cold email.

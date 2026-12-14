@@ -1,5 +1,9 @@
 # Changelog — luckiest-social
 
+## 1.7.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Reviewed replies and saves per 1,000 impressions as engagement quality checks.
+
 ## 1.6.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added the Chinese platforms reference.

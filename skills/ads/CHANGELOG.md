@@ -1,5 +1,9 @@
 # Changelog — luckiest-ads
 
+## 1.6.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): New references/chatgpt-ads.md (ChatGPT Ads platform playbook) and a ChatGPT Ads row in Platform Selection.
+
 ## 1.5.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Weekly readout is one minute; fixed a link to a reference we do not carry.

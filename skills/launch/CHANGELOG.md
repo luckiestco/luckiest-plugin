@@ -1,5 +1,9 @@
 # Changelog — luckiest-launch
 
+## 1.4.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): New references/launch-week.md: launch-week format and launch-day checklist.
+
 ## 1.3.0 - 2026-11-04
 - New sub-skill: luckiest-usertest walks the funnel with blind personas before friendly testers (Phase 1).
 

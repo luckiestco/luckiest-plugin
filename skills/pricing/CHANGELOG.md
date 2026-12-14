@@ -1,5 +1,9 @@
 # Changelog — luckiest-pricing
 
+## 1.2.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Price increases point to the luckiest-emails price-change sequence.
+
 ## 1.1.2 — 2026-10-21
 From coreyhaines31/marketingskills at 06d647e (issue #213, MIT).
 - Van Westendorp: validate responses and plot the cheap curves as decreasing shares.

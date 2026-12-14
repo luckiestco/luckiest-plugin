@@ -1,3 +1,9 @@
+## 0.1.76 — 2026-12-14 (npm luckiest-co 1.0.77)
+
+- Upstream marketingskills (#291): 11 skills bumped a minor version. New references: ads chatgpt-ads, emails price-change-sequence, launch launch-week. Gmail third-party Send As retirement in cold-email and emails, revenue per visitor in analytics, no product tour by default in onboarding.
+- video-studio-motion 1.5.0: no layout shift rules for UI demos, from emilkowalski/skills fix-layout-shift (#293).
+- weave router (#292): nothing to port, pinned. luckiest-trends (#283) is unchanged.
+
 ## 0.1.75 — 2026-12-06 (npm luckiest-co 1.0.76)
 
 - coder-requesting-code-review 1.2.0: open-code-review (Apache-2.0) ports. Risk plan first, file groups with a pass per file, pre-merge decisions, effort levels, fact-check filter, `.luckiest/review-rules.md` path rules, and five language checklists.

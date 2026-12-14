@@ -1,5 +1,9 @@
 # Changelog — luckiest-revops
 
+## 1.4.0 — 2026-12-14
+
+- From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Exclude internal and test accounts with exact domain matches before pipeline metrics.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

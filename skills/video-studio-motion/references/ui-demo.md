@@ -57,3 +57,18 @@ The cursor arrives, parks, then acts. It never clicks while still moving.
 
 See [kinetic-type.md](kinetic-type.md#typing): real queries, 14 to 30 characters
 per second, a solid caret.
+
+## No layout shift
+
+Adapted from Emil Kowalski's `fix-layout-shift` (MIT). On screen, a shift is a
+glitch: UI that moves when nothing on screen caused it.
+
+- Capture real screens after fonts, images and data have loaded. A capture that
+  starts during the page load records the jumps.
+- In a rebuilt scene, wait for `document.fonts.ready` before the first frame, give
+  images their size, and reserve the final size of text that changes. Counters
+  and timers use tabular figures.
+- Movement the cursor or a typed key causes, on the frame it happens, is the UI
+  answering. A row that moves a second after the click, or a label that changes
+  its button's width, is a shift.
+- Fix the cause. Never fade or cut away to hide a jump.
