@@ -3,7 +3,7 @@ name: coder-writing-skills
 description: Use when creating a new Agent Skill, editing or refactoring an existing SKILL.md, or verifying a skill actually changes agent behavior before deployment. Trigger phrases include "write a skill", "create a skill", "improve this skill", "why isn't my skill triggering", "test this skill", "the skill description isn't matching". Applies TDD (baseline failure first, then write, then close loopholes) to process documentation.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   listing_id: luckiest-coder-writing-skills
   author: luckiest
 ---
@@ -99,8 +99,8 @@ skills/
 
 **Frontmatter (YAML):**
 - Two required fields: `name` and `description` (see [agentskills.io/specification](https://agentskills.io/specification) for all supported fields)
-- Max 1024 characters total
-- `name`: Use letters, numbers, and hyphens only (no parentheses, special chars)
+- `name`: Lowercase letters, digits, and hyphens only, at most 64 characters, matching the directory name, with no leading, trailing, or doubled hyphens
+- `description`: at most 1024 characters
 - `description`: Third-person, describes ONLY when to use (NOT what it does)
   - Start with "Use when..." to focus on triggering conditions
   - Include specific symptoms, situations, and contexts
@@ -109,7 +109,7 @@ skills/
 
 ```markdown
 ---
-name: Skill-Name-With-Hyphens
+name: skill-name-with-hyphens
 description: Use when [specific triggering conditions and symptoms]
 ---
 
@@ -391,8 +391,8 @@ Deploying untested skills = deploying untested code. It's a violation of quality
 - [ ] Identify patterns in rationalizations/failures
 
 **GREEN Phase - Write Minimal Skill:**
-- [ ] Name uses only letters, numbers, hyphens (no parentheses/special chars)
-- [ ] YAML frontmatter with required `name` and `description` fields (max 1024 chars; see [spec](https://agentskills.io/specification))
+- [ ] `name`: lowercase letters, digits, and hyphens only, at most 64 characters, matching the directory name, with no leading, trailing, or doubled hyphens
+- [ ] YAML frontmatter with required `name` and `description` fields (`description` max 1024 chars; see [spec](https://agentskills.io/specification))
 - [ ] Description starts with "Use when..." and includes specific triggers/symptoms
 - [ ] Description written in third person
 - [ ] Keywords throughout for search (errors, symptoms, tools)
@@ -448,7 +448,7 @@ If you follow TDD for code, follow it for skills. It's the same discipline appli
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "edc6a229-ad24-4633-a72d-cfe1812c7203", installedSemver: "1.2.0" }`.
+`{ listingId: "edc6a229-ad24-4633-a72d-cfe1812c7203", installedSemver: "1.3.0" }`.
 If it returns `upToDate: false`, surface the `notice` to the user. Do nothing if `upToDate: true`.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-writing-skills", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-writing-skills", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.

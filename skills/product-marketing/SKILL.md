@@ -3,7 +3,7 @@ name: product-marketing
 description: "When the user wants to create or update their product marketing context document. Also use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' 'who is my target audience,' 'describe my product,' 'ICP,' 'ideal customer profile,' 'brand voice,' 'tone of voice,' 'brand guidelines,' 'what have we learned,' 'log this learning,' or wants to avoid repeating foundational information across marketing tasks. Use this at the start of any new project before using other marketing skills — it creates `.agents/product-marketing.md` that all other skills reference for product, audience, and positioning context."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   listing_id: luckiest-product-marketing
   author: luckiest
 ---
@@ -12,19 +12,26 @@ metadata:
 
 This skill helps users create and maintain a product marketing context document. It captures foundational positioning and messaging information that other marketing skills reference, so users don't repeat themselves.
 
-The document is stored at `.agents/product-marketing.md`.
+The document is stored at `.agents/product-marketing.md` for single-brand workspaces.
+
+### Multi-client and agency layout
+
+- Single-brand users keep the default `.agents/product-marketing.md` path.
+- Agencies or multi-brand workspaces can store each client in `.agents/brands/<slug>/` (or `./brands/<slug>/`), holding that client's `product-marketing.md` in the same format.
+- When the user names a client or folder, read and save `product-marketing.md` in that folder instead of the root `.agents/product-marketing.md`. If multiple brand folders exist and none was named, ask which client to use.
+- Other marketing skills look for the root path by default, so tell the user to name the client folder when running them.
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "edad1356-acde-4086-be9e-9d96fcd8eb5a", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "edad1356-acde-4086-be9e-9d96fcd8eb5a", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-product-marketing", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-product-marketing", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Workflow
 
 ### Step 1: Check for Existing Context
 
-First, check if `.agents/product-marketing.md` already exists. Also check `.claude/product-marketing.md` and the legacy filename `product-marketing-context.md` (in either `.agents/` or `.claude/`) for older setups — if found anywhere other than `.agents/product-marketing.md`, offer to move it to the canonical location.
+First, check the client folder if the user named one, otherwise check `.agents/product-marketing.md`. Also check `.claude/product-marketing.md` and the legacy filename `product-marketing-context.md` (in either `.agents/` or `.claude/`) for older single-brand setups. If found anywhere other than `.agents/product-marketing.md`, offer to move it to the canonical location.
 
 **If it exists:**
 - Read it and summarize what's captured
@@ -125,6 +132,8 @@ The JTBD Four Forces:
 - Brand words: terms you own, words you never use (with the reason)
 
 Build this from copy that already performed and from the founder's own writing, rather than from adjectives picked in a meeting. See [references/brand-voice.md](references/brand-voice.md) for the extraction steps, a worked profile, before/after examples, and per-person voice guides.
+
+If the user wants brand values too, derive them before the voice, because values generate both the voice and the refusals. Each one needs a cost. See "Values behind the voice" in the same reference.
 
 ### 11. Proof Points
 - Key metrics or results to cite
@@ -280,7 +289,7 @@ After gathering information, create `.agents/product-marketing.md` with this str
 
 - Show the completed document
 - Ask if anything needs adjustment
-- Save to `.agents/product-marketing.md`
+- Save to `.agents/product-marketing.md` (or `<client-folder>/product-marketing.md` when working in a named client folder)
 - Tell them: "Other marketing skills will now use this context automatically. Run `/luckiest-product-marketing` anytime to update it."
 
 ## Step 5: Offer to share with your tribe

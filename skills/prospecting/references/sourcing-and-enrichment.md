@@ -52,8 +52,10 @@ Verify every address before it reaches a sequence. This is the single cheapest p
 
 **When to verify**
 - When you enrich the contact.
-- Again within 7 days of sending, for any list built earlier. B2B data decays steadily (vendor estimates run around 2% a month and 20–30% a year).
+- Right before upload, and again within 7 days of sending if the list sat. B2B data decays steadily (vendor estimates run around 2% a month and 20–30% a year).
 - Re-verify CRM contacts every quarter, and anything older than 30–60 days before using it.
+
+Cut competitors, wrong personas, do-not-contact entries, and duplicates **before** you validate, so you don't pay credits for leads you'll drop (see [list-sizing-and-refill.md](list-sizing-and-refill.md#order-of-operations)).
 
 **What to do with each result**
 
@@ -61,16 +63,37 @@ Verify every address before it reaches a sequence. This is the single cheapest p
 |--------|--------|
 | Valid | Send |
 | Invalid, disposable, or spam trap | Suppress permanently |
-| Role address (info@, sales@) | Exclude from personal sequences. Fine only for local businesses that publish it as their main contact |
-| **Catch-all (accept-all)** | See below |
+| Role address (info@, hello@, sales@) | Skip by default in personal sequences. Include only on an explicit yes for a specific campaign. Local businesses that publish one as their main contact are the usual exception |
+| **Catch-all (accept-all)** | Deeper pass, then the default policy below |
 | Unknown | Retry once later; don't send if it's still unknown |
 
-**Catch-all domains** accept mail for any address, so basic verification can't tell whether the person exists. They make up a large share of B2B domains (vendor estimates run 15–28%). Handle them with a policy, not a guess:
-1. **Resolve them** with a verifier that goes beyond the SMTP check (BounceBan, Scrubby, Truelist, and others combine extra signals). Some verifiers only mark catch-alls "risky."
-2. **Send resolved-valid catch-alls from separate, lower-volume inboxes**, so a bad batch can't damage your main sending.
-3. **Send unresolved catch-alls only for Tier 1 accounts**, where the account is worth the risk, and watch bounces on that inbox closely.
+**Catch-all domains** accept mail for any address, so basic verification can't tell whether the person exists. They make up a large share of B2B domains (vendor estimates run 15–28%), and can be far more for founder and agency audiences. In one 54-address list of that kind, 36 came back accept-all on the standard pass, so the catch-all decision can change list size more than anything else.
+
+**Default catch-all policy** (use it unless the user opts into something riskier):
+1. **Keep the safest results only**: valid, plus accept-all addresses that a deeper pass resolves to valid.
+2. **Run the deeper pass on the accept-all results only**, not the whole list. A deeper pass uses a verifier that goes beyond the SMTP check (BounceBan, Scrubby, Truelist, and others combine extra signals). Some verifiers only mark catch-alls "risky." In the 54-address list, the deeper pass resolved 26 of the 36 to valid and 7 to invalid, and left 3 still accept-all.
+3. **Drop what is still accept-all** after the deeper pass. Send it only if the user opts in, and then only for Tier 1 accounts, from separate, lower-volume inboxes, with bounces watched closely.
+
+With this policy, one set of campaigns had 11 bounces on about 3,700 sends (about 0.3%).
+
+**Estimating validation credits.** The deeper pass usually costs more than a standard check (3 credits per address in one setup; check your verifier's pricing). Estimate before you run it:
+
+```text
+credits = list size × standard cost + accept-all count × deeper-pass cost
+credits per resolved lead = deeper-pass credits ÷ resolved-valid
+```
+
+For the 54-address list, at 1 credit per standard check: 54 + 36 × 3 = 162 credits. Of those, 108 went to the deeper pass and bought 26 sendable leads, about 4 credits each. The share of accept-all results drives the cost, so estimate it from a small sample before validating a whole list. If the deeper pass costs more per resolved lead than sourcing a new one, source more instead.
 
 **Hard limits:** keep bounces under 2% per campaign (under 1% is best in class) and pause automatically above that. See the luckiest-cold-email skill's deliverability reference.
+
+### After upload: the stuck-verification trap
+
+A validated list can still stall in the sending tool. In one case, 70 validated leads uploaded to a tool with its own verification switched on sat in a pending state and were never emailed.
+
+- **Upload with the sending tool's own verification off** when you have already validated the list. Never turn it off for an unvalidated one.
+- **Check a sample in the sending tool after upload**: open a handful of leads and confirm they are active (not pending or verifying) and scheduled.
+- If leads are stuck pending, re-add them with the tool's verification off rather than waiting.
 
 ## Suppression list
 
@@ -83,6 +106,16 @@ Keep one suppression list, synced to every tool that sends (email tool, LinkedIn
 - Do-not-contact requests and data deletion requests
 
 Key it on email, LinkedIn URL, and phone number so a person removed in one channel is removed in all of them.
+
+**Check it before every upload, not only before sends.** Competitors, agencies you don't want to pitch, and anyone who said no belong on it. Export unsubscribes from the sending tool into it at least before each upload, so an opt-out in one campaign or brand reaches the next list.
+
+**Dedupe before every upload**, in this order:
+1. The sending workspace (everyone already in any campaign there)
+2. The blocklist and do-not-contact list
+3. Prior campaigns, including finished ones
+4. Any sister brand sharing the workspace or the same audience
+
+Then keep **one contact per company per campaign**, so two people at one company don't get the same sequence on the same days.
 
 ## Provenance
 

@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-writing-skills
 
+## 1.3.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- Corrected the `name` and `description` limits. The graph renderer reads Windows line endings and exits with an error when a diagram fails.
+
 ## 1.2.0 — 2026-11-12
 
 - Moved Skill Discovery Optimization, Flowchart Usage, and Bulletproofing into `references/` so SKILL.md stays under 20,000 characters and survives compaction (obra/superpowers v7.0.1, 2ce8aa1, MIT).

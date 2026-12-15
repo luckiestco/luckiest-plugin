@@ -1,5 +1,11 @@
 # Changelog — luckiest-public-relations
 
+## 1.4.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Press releases reference: how to pass a wire's editorial review, with held and passing examples, fixing a held release, and account verification.
+- Linked the press releases reference from SKILL.md.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added the press releases reference.

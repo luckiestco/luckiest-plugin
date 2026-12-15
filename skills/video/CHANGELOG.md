@@ -1,5 +1,10 @@
 # Changelog — luckiest-video
 
+## 1.7.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Each workflow saves a project/ folder with the edit sources and a rebuild README beside the exported video.
+
 ## 1.6.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added the code-rendered product films reference.

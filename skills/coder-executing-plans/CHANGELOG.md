@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-executing-plans
 
+## 1.3.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- Creates a branch before the first edit when on main or master. Runs the plan's closing checks and lists deferred findings at the end.
+
 ## 1.2.0 — 2026-09-22
 Practices adopted from BuilderOS, Compound Engineering, and firstmate.
 

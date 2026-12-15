@@ -1,5 +1,12 @@
 # Changelog — luckiest-directory-submissions
 
+## 1.4.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Corrected the FAQ schema claim everywhere: `FAQPage` JSON-LD is not an AI-ranking lever, and Google stopped showing FAQ rich results on May 7, 2026. The checklist now asks for visible FAQ sections plus supported structured data.
+- Uneed entry updated: DR 77, score-gated dofollow, paid tiers, and the rule that unpublishes low-scoring free launches.
+- Skipped: the Findly row (not in this fork's list) and the pointer to Uneed's own agent instruction file.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

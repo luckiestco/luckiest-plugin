@@ -1,5 +1,9 @@
 # Changelog — luckiest-onboarding
 
+## 1.3.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Added the sourced endowed-progress study as a hypothesis to test, corrected the matching experiment idea, and added a check before delivering.
+
 ## 1.2.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Default to contextual help over product tours; tours only with evidence and a test.

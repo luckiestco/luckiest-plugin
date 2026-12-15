@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-finishing-a-branch
 
+## 1.3.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- Never deletes files that were never committed. Lists them, asks what to do, and keeps the worktree when there is no answer. Also checks git-ignored brainstorm sessions and unfinished plan ledgers. Fixed: cleanup read the worktree path after changing directory. Deferred findings go in the PR description.
+
 ## 1.2.0 — 2026-09-22
 Practices adopted from BuilderOS, Compound Engineering, and firstmate.
 

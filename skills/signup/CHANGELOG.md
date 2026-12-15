@@ -1,5 +1,9 @@
 # Changelog — luckiest-signup
 
+## 1.2.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Added a check before delivering: required fields, drop-off evidence, mobile, and post-submit.
+
 ## 1.1.1 — 2026-10-16
 From coreyhaines31/marketingskills at 1efedbc (issue #174, MIT).
 

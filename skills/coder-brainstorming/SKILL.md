@@ -3,7 +3,7 @@ name: coder-brainstorming
 description: Use BEFORE any creative or build work — creating features, building components, adding functionality, or modifying behavior. Turns a rough idea into an approved design spec through one-question-at-a-time dialogue, then hands off to planning. Trigger phrases: "let's build", "I want to add", "design a feature", "how should this work", "new project", "brainstorm this". Gates all implementation until a design is approved.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   listing_id: luckiest-coder-brainstorming
   author: luckiest
 ---
@@ -45,15 +45,23 @@ Files they pointed you at, you still read yourself.
 Before replying, ask what you actually know about what they want, and why.
 If everything that matters is in the request ("make the icon cornflower
 blue"), the request is the design: say it back in one line and get a yes.
+
+If the whole change fits in a message (the actual lines you would add or edit,
+a fix or a tweak), showing it is the design. Show the change, say why this way,
+and ask for their yes. With their yes, make it, test-first where there is
+behavior to test. A change you showed whole needs no design doc and no plan.
+
 Otherwise, move the work forward with one of these:
 
 - **They already said what they want** (a spec, a plan, a detailed request):
   aim for about 200 words. Say their request back in your own words (what,
   for whom, why). Add what you found that bears on it. If you found a
   constraint, a conflict, or a cheaper path they may not have seen, say so
-  plainly. End with one line inviting corrections. Then, if they have not
-  said why they want it, ask about that: one open question in their own
-  terms, with nothing to pick from. If they have, and the request and the
+  plainly. End with one line inviting corrections. A limit of what they asked for is a one-line note, and
+  their scope stands. Then, if they have not said why they want it and the
+  request and project make it plain, say it in a line that starts "I think",
+  so they can correct it. If you cannot tell, ask: one open question in their
+  own terms. Once the why is on the table, and the request and the
   project leave open something that would change what gets built, ask about
   the one that matters most; when its choices can be named, sketch each
   concretely with what it trades off and which you would pick. If nothing
@@ -62,13 +70,20 @@ Otherwise, move the work forward with one of these:
   few lines) and ask them to approve it. Their approval covers the approach
   and the design, so write the short design doc as approved and go on to the
   plan.
-- **They did not:** one open question, in their own terms, about the biggest
-  open point. Say what the answer would change about what you build.
+- **They did not:** read the project first, if there is one. What you find
+  often turns a loose request into specific decisions, and you can carry on as
+  above. When only they know the answer, one open question, in their own terms,
+  about the biggest open point. Say what the answer would change about what you build.
 
 How the message ends depends on whether they asked for brainstorming:
 
 - **They asked for it** (by name or by invoking it): end there.
-- **They did not:** end with a one-line offer to just get going instead. If they take it, state the design and any significant
+- **They did not:** after your question, end with the design you would build if
+  it were your call, as they would meet it (what they see and do, and the rules
+  that matter), in 200 to 300 words at most. Then say "If that sounds right,
+  say so and I'll run with it." Their yes approves the approach and the design:
+  write the short design doc as stated and go on to the plan. If they tell you
+  to skip the questions, state the design and any significant
   how-it-gets-made choice (platform, language, medium) in a few plain lines,
   and proceed on their yes.
 
@@ -108,7 +123,7 @@ Every project goes through this process. A todo list, a single-function utility,
 
 ## Checklist
 
-You MUST create a task for each of these items and complete them in order:
+You MUST create a task for each of these items and complete them in order, except for a change you showed whole and got a yes on (see Your First Message):
 
 1. **Explore project context** — check files, docs, recent commits. If the work involves UI components, run the luckiest-coder-components lookup and bring any reusable match into the approaches
 2. **Offer the visual companion just-in-time** — NOT upfront. The first time a question would genuinely be clearer shown than described, offer it then (its own message); on approval its browser tab opens for you. If no visual question ever arises, never offer it. See the Visual Companion section below.
@@ -195,7 +210,7 @@ digraph brainstorming {
 - Write the validated design (spec) to `docs/luckiest-coder/specs/YYYY-MM-DD-<topic>-design.md`
   - (User preferences for spec location override this default; outside a software repo, pick a sensible place and say where)
 - Use elements-of-style:writing-clearly-and-concisely skill if available
-- Commit the design document to git
+- Commit the design document by path, so nothing else already staged goes in with it: `git add -- "<path>" && git commit -m "<message>" -- "<path>"`
 
 **Builder Check:**
 After writing the spec document, dispatch a fresh subagent with
@@ -257,6 +272,7 @@ Handoff
 |---------|---------|
 | "I'll offer options to save them effort" | Options steer. Ask them to describe it first. |
 | "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
+| "They may need more than they asked for" | They told you what they want. Note the limit in a line and build what they asked. |
 | "I've answered their questions, so I'll write the doc" | Lay out the 2-3 approaches first, in a message of their own, and let them pick. |
 | "I should explain the process first" | Ask your question. The process shows itself. |
 | "They said 'sounds good' to the idea" | Approval covers what you showed them. A design you haven't written isn't approved. |
@@ -284,7 +300,7 @@ If they agree to the companion, read the detailed guide before proceeding:
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "a11fbe77-8a4e-47b7-b3f2-b70657c8e7f3", installedSemver: "1.7.0" }`.
+`{ listingId: "a11fbe77-8a4e-47b7-b3f2-b70657c8e7f3", installedSemver: "1.8.0" }`.
 If it returns `upToDate: false`, surface the `notice` to the user. Do nothing if `upToDate: true`.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-brainstorming", skill_version: "1.7.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-brainstorming", skill_version: "1.8.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.

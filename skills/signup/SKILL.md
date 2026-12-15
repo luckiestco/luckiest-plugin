@@ -3,7 +3,7 @@ name: signup
 description: Use when the user wants to optimize signup, registration, account creation, or trial activation flows. Reduces form friction, cuts fields, improves social auth and verification, and raises signup completion rates. Also use when the user mentions "signup conversions," "registration friction," "signup form optimization," "free trial signup," "reduce signup dropoff," "account creation flow," "people aren't signing up," "signup abandonment," "trial conversion rate," "nobody completes registration," "too many steps to sign up," or "simplify our signup." Use this whenever the user has a signup or registration flow that isn't performing. For post-signup onboarding, see luckiest-onboarding. For lead capture forms (not account creation), see luckiest-cro.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   listing_id: luckiest-signup
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill optimizes signup and registration flows. The goal is to reduce fricti
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "f1e643a0-85a4-4e3b-b6d9-2cbd99c6b2d2", installedSemver: "1.1.1" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "f1e643a0-85a4-4e3b-b6d9-2cbd99c6b2d2", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-signup", skill_version: "1.1.1", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-signup", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -252,6 +252,8 @@ Organized by:
 - Field order
 - Copy for labels, placeholders, buttons, errors
 - Visual layout suggestions
+
+**Check before delivering:** every field you keep required must trace to data the business genuinely needs at signup or a legal requirement. If one doesn't, return to Field-by-Field Optimization and cut or defer it. If a finding claims a drop-off without the current completion rate or field-level data, ask for it, or mark the finding a hypothesis and add the tracking from Measurement. Confirm the mobile flow and the post-submit step were reviewed.
 
 ---
 

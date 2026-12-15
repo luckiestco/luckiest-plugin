@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-brainstorming
 
+## 1.8.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- A small change shown whole in a message needs a yes but no design doc or plan. States the likely reason instead of asking when it is plain. Offers a full design with the first question. Commits the spec by path.
+
 ## 1.7.0 — 2026-11-26
 Upstream port: obra/superpowers v7.0.2 (22f0b46, MIT) brainstorming tuning.
 

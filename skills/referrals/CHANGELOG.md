@@ -1,5 +1,9 @@
 # Changelog — luckiest-referrals
 
+## 1.4.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Added steps to verify that an existing partner link still credits the partner.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

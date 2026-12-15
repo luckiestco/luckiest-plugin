@@ -1,5 +1,13 @@
 # Changelog — luckiest-seo-audit
 
+## 1.5.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Sitemap check now samples submitted URLs per page template and records status codes, redirect targets, and failures.
+- Lighthouse in Chrome DevTools as the fallback when PageSpeed Insights is unavailable, with results labeled as lab data.
+- References are now a routing table that also lists title tags, local SEO, and rankings push. The international checklist moved into `references/international-seo.md` to keep SKILL.md under 500 lines.
+- Held: upstream's `npx lighthouse` command, because it installs a package. Eval no longer expects FAQ rich results.
+
 ## 1.4.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Back-button hijacking check, Google favorites button, substantive-edit rule for update dates.

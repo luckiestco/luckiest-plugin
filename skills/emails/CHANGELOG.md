@@ -1,5 +1,9 @@
 # Changelog — luckiest-emails
 
+## 1.5.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Segment versions must differ in substance, social proof comes only from the user, subject lines keep a claim's condition, and corrections keep the accurate parts of a draft.
+
 ## 1.4.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): New references/price-change-sequence.md and the Gmail third-party Send As migration section.

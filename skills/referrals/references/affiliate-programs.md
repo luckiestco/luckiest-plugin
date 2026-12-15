@@ -7,6 +7,7 @@ Detailed guidance for building and managing affiliate programs.
 - Cookie Duration
 - Affiliate Recruitment
 - Affiliate Enablement
+- Verify an Existing Partner Link
 - Tools & Platforms (Referral Program Tools, Affiliate Program Tools, Choosing a Tool)
 - Fraud Prevention (Common Referral Fraud, Prevention Measures)
 
@@ -89,6 +90,18 @@ Provide affiliates with:
 - [ ] Demo access or free account
 - [ ] FAQ and objection handling
 - [ ] Payment terms and schedule
+
+---
+
+## Verify an Existing Partner Link
+
+Use when a partner already shares a referral link and needs to know whether it still credits them, for example after the program sends a new link or changes its offer.
+
+1. **Collect both exact URLs**: the one actually sent to customers (including any shortener) and the one the program now supplies. Open each in its own clean browser session and note every redirect and the final page. Keep cookie values and per-click IDs out of shared notes. If tracking depends on the browser, use the network's documented click test.
+2. **Compare what decides attribution**: the network's partner key, presence of a click ID, final HTTP result, market, and the visible offer or signup CTA. Each network has its own parameters, so check its docs. For example, PartnerStack uses `ps_partner_key` with `ps_xid`, or `gspk` with `gsxid` (URL-decode the query first). Match the key to the partner's known key or the exact link supplied for that account. A campaign name or UTM alone does not prove ownership.
+3. **Reuse the program-issued share URL as supplied**, not a landing URL or a generated click ID. Two links can carry the same partner key and still lead to different offers, so report an offer mismatch separately from attribution.
+
+A tracked redirect only proves the link-level result. For a commission question, check the referred signup and commission status in the partner dashboard.
 
 ---
 

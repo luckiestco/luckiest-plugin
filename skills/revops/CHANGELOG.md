@@ -1,5 +1,9 @@
 # Changelog — luckiest-revops
 
+## 1.5.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). New pipeline-math reference. Corrected the flat 3-4x coverage target: needed coverage is 1 ÷ win rate.
+
 ## 1.4.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Exclude internal and test accounts with exact domain matches before pipeline metrics.

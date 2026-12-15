@@ -15,6 +15,10 @@ Subagent (general-purpose):
     Read your task brief first: [BRIEF_FILE]
     It contains the full task text from the plan.
 
+    ## Plan Goal and Global Constraints
+
+    [Copied verbatim from the plan header. These bind you as much as the brief.]
+
     ## Context
 
     [Scene-setting: where this fits, dependencies, architectural context]

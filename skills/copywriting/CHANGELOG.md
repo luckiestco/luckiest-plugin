@@ -1,5 +1,12 @@
 # Changelog — luckiest-copywriting
 
+## 1.4.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Four ways an unsupported claim gets back into copy: dropped conditions, implications, softened claims, and credentials nobody supplied.
+- Eyebrow rules: above the hero H1 and on feature sections only.
+- On a built page, the primary CTA must work, with rules for when no destination was supplied.
+
 ## 1.3.0 — 2026-10-21
 From coreyhaines31/marketingskills at 06d647e (issue #213, MIT).
 - Diagnose the situation first (blank, real voice, point edit), drafting protocol with the three-question gate, supportable claims with an unlock path.

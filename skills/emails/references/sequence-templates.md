@@ -30,7 +30,7 @@ Detailed templates for common email sequences.
 
 **Email 4: Social Proof (Day 5-6)**
 - Subject: How [Customer] achieved [Result]
-- Case study or testimonial
+- Case study or testimonial, supplied by the user (otherwise a marked placeholder, never invented)
 - Relatable to their situation
 - Soft CTA to explore
 

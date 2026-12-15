@@ -1,5 +1,12 @@
 # Changelog — luckiest-marketing-plan
 
+## 1.4.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Check which data tools are connected instead of assuming them.
+- Fixed allocations sum to exactly the stated total, with the experimental layer inside a channel line. Supplied positioning lines are quoted and reused.
+- Pre-delivery check: each quality-bar item names the section to fix, and failures go back for revision or become open decisions.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

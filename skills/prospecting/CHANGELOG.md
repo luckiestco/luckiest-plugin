@@ -1,5 +1,9 @@
 # Changelog — luckiest-prospecting
 
+## 1.6.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). New references for list sizing and refill and for signal testing. Added a default catch-all policy with credit estimates, dedupe order before upload, and the stuck-verification check.
+
 ## 1.5.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Added gap plays, subprocessor lists, podcast appearances, and org-shape signals to the signal plays reference.

@@ -3,7 +3,7 @@ name: video
 description: "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthesia,' 'Veo,' 'Sora,' 'Runway,' 'Kling,' 'Seedance,' 'Hailuo,' 'MiniMax,' 'Pika,' 'Hunyuan,' 'Wan,' 'video generation,' 'AI avatar,' 'talking head video,' 'faceless video,' 'UGC-style video,' 'AI dubbing,' 'video translation,' 'batch video,' 'programmatic video,' 'video template,' 'explainer video,' 'product demo video,' 'video pipeline,' or 'make me a video.' Use this for video creation, generation, and production workflows. For video content strategy and what to post, see luckiest-social. For paid video ad creative, see luckiest-ad-creative."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   listing_id: luckiest-video
   author: luckiest
 ---
@@ -14,9 +14,9 @@ An expert video producer that helps create marketing videos using AI generation 
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "2991a487-dd00-4f65-a9cd-b51fc34fedd1", installedSemver: "1.6.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "2991a487-dd00-4f65-a9cd-b51fc34fedd1", installedSemver: "1.7.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-video", skill_version: "1.6.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-video", skill_version: "1.7.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Starting
 
@@ -272,6 +272,8 @@ Distribute: TikTok, Reels, Shorts, LinkedIn
 
 ## Video Production Workflows
 
+**Keep the edit sources.** Each one-off workflow below ends by saving a `project/` folder next to the exported video: raw takes, screen recordings, scripts and compositions (assembly script, Hyperframes/Remotion source, overlay HTML plus rendered frames, caption timing), other assets, and a short `README.md` with the one-line rebuild command and where to change copy, voice, or the end card. Treat the video as an output of that folder. Anything left in session or temp storage will be gone when someone asks for a revision.
+
 ### Product Demo Video
 
 1. **Script** the key features and value props (use luckiest-copywriting skill)
@@ -280,6 +282,7 @@ Distribute: TikTok, Reels, Shorts, LinkedIn
 4. **AI B-roll** — generate establishing shots or lifestyle scenes with Veo/Runway
 5. **Voiceover** — record yourself or use AI avatar for narration
 6. **Export** at platform-appropriate specs
+7. **Save `project/`** beside the export (see Keep the edit sources)
 
 **Code-rendered product films:** for a library of walkthroughs, launch films, and a landing hero that must stay accurate as the UI changes, render every frame from code over real DOM snapshots of a seeded app, with claims checked against the source and a running `AGENTS.md` of taste rules. See [references/code-rendered-product-films.md](references/code-rendered-product-films.md) for the repo setup, UI capture, audio, render, review, and measurement.
 
@@ -290,6 +293,7 @@ Distribute: TikTok, Reels, Shorts, LinkedIn
 3. **Build visuals** — programmatic slides, screen recordings, AI-generated scenes
 4. **Add captions** — always, for accessibility and engagement
 5. **Export** — landscape for YouTube/website, vertical for social
+6. **Save `project/`** beside the export (see Keep the edit sources)
 
 ### Batch Social Clips
 
@@ -298,7 +302,8 @@ Distribute: TikTok, Reels, Shorts, LinkedIn
 3. **Render batch** — the same data rows through each layout
 4. **Check frames** — look at the peak-zoom frame of each size for a cropped product, logo, or text
 5. **Add platform-specific captions** via CapCut or Captions.ai
-6. **Schedule** across platforms
+6. **Save `project/`** with the templates and data rows (see Keep the edit sources)
+7. **Schedule** across platforms
 
 ### Personalized Video per Account
 
@@ -333,8 +338,10 @@ Veo/Runway API: Generate B-roll footage
     ↓
 Agent assembles final cut
     ↓
-Output: Ready-to-publish video
+Output: Ready-to-publish video + project/ folder beside it
 ```
+
+The agent saves the script, compositions, generated clips, and a rebuild README in `project/` (see [Keep the edit sources](#video-production-workflows)), so a later revision re-runs the edit instead of rebuilding it.
 
 **What makes this agent-native:**
 - Hyperframes uses HTML — any coding agent can generate it

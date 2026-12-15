@@ -1,0 +1,43 @@
+# Screen Simplification
+
+Use this when the user asks to simplify an existing page, hero, or form, or says it feels busy or cluttered. It adds two checks to the CRO analysis: a three answers test, and counts that make "simpler" checkable. For rewriting the copy itself, use **luckiest-copywriting** (including the swap test for headlines) and **luckiest-copy-editing**.
+
+## Three Answers Test
+
+From the screen alone, without anything the visitor saw before it, answer:
+
+1. **What is it?**
+2. **What do I get?**
+3. **Where do I act?**
+
+Quote the words on the screen that give each answer. A missing or vague answer is the first gap to fix, before any cutting. Run the test on the original and on the rewrite: the rewrite must answer all three.
+
+## Count Before and After
+
+Count both versions the same way and report the rewrite with the counts.
+
+| Count | What to include |
+|---|---|
+| Words on screen | Every visible word: headline, body, button and link labels, form placeholders, words inside images. Leave out logos. |
+| Filled buttons | Solid, high-contrast buttons. A screen with one job usually needs one. |
+| Other exits | Everything else a visitor can click or tap: navigation items, secondary buttons, text links, social icons. |
+| Steps before the result | Screens, form steps, or clicks between arriving and getting what the screen promised (the download, the booked call, the first report). |
+
+Report it as a table (example numbers):
+
+| | Before | After |
+|---|---|---|
+| Words on screen | 64 | 29 |
+| Filled buttons | 3 | 1 |
+| Other exits | 11 | 4 |
+| Steps before the result | 4 | 2 |
+
+The counts make a rewrite checkable. They are not a quota, and there is no fixed word target. Cut what does not help a visitor answer the three questions. Keep facts, prices, warnings, and required disclosures even when they cost words. If a count goes up (a missing price added, for example), say why.
+
+## Flag Vague Words and Weak Labels
+
+List the jargon ("seamless," "robust," "platform"), self-praise ("world-class," "powerful"), and weak button labels ("Submit," "Learn more," "Get started") still on the rewritten screen. Replace each flagged word with the fact it stood for, not with a synonym. Replace each weak label with one that says what happens next.
+
+---
+
+*Method adapted from the 5dive team's caveman-marketing (MIT, Copyright (c) 2026 5dive), through coreyhaines31/marketingskills.*
