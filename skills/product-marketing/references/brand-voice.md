@@ -33,6 +33,21 @@ Three adjectives picked in a meeting ("friendly, bold, expert") don't constrain 
 | Calm about money | States fees, failures, and fixes without drama | Cold or legalistic | "Your payout is late because the bank flagged it. Here's what to send them." |
 | Dry humor, rarely | One light line where the stakes are low | Jokes in billing, errors, or anything about late payment | "Yes, you can invoice in your pajamas." |
 
+## Values behind the voice
+
+Optional, and worth doing first when the brand has no agreed values. Aim for 4-6. Each one has:
+
+- **A short phrase a person could say out loud**, never an abstraction like Integrity or Innovation.
+- **One sentence of what it means**, addressed to the customer ("you") when the value is a promise to them.
+- **What it costs us.** Every value needs this. A value with nothing in its cost line is a slogan, and the cost is what makes the rest believable.
+- **Where it is enforced:** a line of code, a published document, or a feature deliberately refused.
+
+Derive values from what the product has already refused and paid for, never from adjectives chosen in a meeting. The test for each: name the thing it stops us doing. If nothing comes, the company does not hold that value yet.
+
+When drafting from the codebase, propose candidates for the user to confirm. Never invent a cost or an enforcement citation. Leave the line blank and ask.
+
+Check the values against **Differentiation** and the **Anti-persona** in the context file. If a value and an anti-persona disagree, one of them is wrong.
+
 ## Tone by context
 
 Hold the attributes constant and change the intensity. Fill one row per context the brand writes in.

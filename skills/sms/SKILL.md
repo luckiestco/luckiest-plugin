@@ -3,7 +3,7 @@ name: sms
 description: When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promotional sends, or transactional/auth SMS. Also use when the user mentions "SMS marketing," "text message campaigns," "SMS sequence," "SMS automation," "abandoned cart text," "post-purchase SMS," "Klaviyo SMS," "Postscript," "Attentive," "Twilio," "A2P 10DLC," "TCPA," "SMS compliance," "short code," "toll-free SMS," "MMS campaign," "should I do SMS," "SMS vs email," "WhatsApp marketing," "WhatsApp Business API," "WhatsApp templates," or "click-to-WhatsApp." For email sequences, see luckiest-emails. For SMS copy framing, see luckiest-copywriting. For opt-in popups that capture phone numbers, see luckiest-popups.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-sms
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps plan, build, and optimize SMS and MMS marketing for direct-to-c
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "e5e66087-c1b3-4647-85c9-989e44bf79a9", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "e5e66087-c1b3-4647-85c9-989e44bf79a9", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-sms", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-sms", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Starting
 
@@ -148,6 +148,8 @@ The recipient gave you their phone number. Every send should pass: "would I be g
 
 ### 5. One CTA, one link
 Short links are mandatory (`klvy.co`, `txt.attn.tv`, branded short domain). Track UTM params on every link.
+
+Every marketing message states its one action in words, such as "Reply YES" or "Claim it:" before the link. The sender line, the price, and the compliance text ("Reply STOP to opt out") are not the ask. If a template ends in a bare link, add the action word before sending. Transactional messages (a shipping update, a login code) are exempt. When the text is one placement in a campaign, it carries the same single ask as the email and the ad.
 
 ### 6. Sender identity, every send
 "From [Brand]:" or branded short code at the start of every message. Even on automated flows. Recipients can't see "from" address — they need it inline.

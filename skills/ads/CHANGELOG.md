@@ -1,5 +1,11 @@
 # Changelog — luckiest-ads
 
+## 1.7.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- New references/meta-default-settings.md: dated checks (December 11, 2026) for Meta features that ship switched on (product browsing, promo codes from your website, Product showcase on API-built ads, Threads placements), with opt-outs.
+- The weekly operating check now audits new platform defaults, which do not show in change history.
+
 ## 1.6.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): New references/chatgpt-ads.md (ChatGPT Ads platform playbook) and a ChatGPT Ads row in Platform Selection.

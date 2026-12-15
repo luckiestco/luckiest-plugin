@@ -1,5 +1,9 @@
 # Changelog — luckiest-cold-email
 
+## 1.6.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). New references for running outbound as experiments (experiment-design, readout-and-sample-size, sending-ops). Added the ask table with a numbered menu, segment-by-segment writing with a swap test, a definition of a positive reply, and a rule against inventing meeting times or booking links. Corrected the claim that interest CTAs beat meeting requests: the ask is something to test.
+
 ## 1.5.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Gmail third-party Send As retirement (January 2027): sender migration and pre-send tests.

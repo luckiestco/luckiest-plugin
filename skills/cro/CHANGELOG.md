@@ -1,5 +1,12 @@
 # Changelog — luckiest-cro
 
+## 1.2.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- New reference `screen-simplification.md`: the three answers test, plus before and after counts of words, buttons, exits, and steps for a cluttered screen.
+- New phone-first check: the promise, one proof point, and the primary action or phone number should be visible before scrolling.
+- Held: upstream's `screen-counts.mjs` script. Counts are done by hand.
+
 ## 1.1.1 — 2026-10-16
 From coreyhaines31/marketingskills at 1efedbc (issue #174, MIT).
 

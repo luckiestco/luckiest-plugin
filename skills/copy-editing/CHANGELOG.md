@@ -1,5 +1,12 @@
 # Changelog — luckiest-copy-editing
 
+## 1.5.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Replaced the invented example metrics in the So What and Specificity sweeps with [NEED: ...] placeholders that name the source required, with a link to the FTC substantiation policy.
+- Specificity process: use verified numbers or mark [NEED: ...].
+- Moved the expert panel details to references/expert-panel.md to keep SKILL.md under 500 lines. No content change.
+
 ## 1.4.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

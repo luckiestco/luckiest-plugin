@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-debugging
 
+## 1.3.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- Fixed the Phase 4 step reference, a default description for `waitFor`, and a temp directory check that also accepted names like `/tmp-backup`.
+
 ## 1.2.1 — 2026-10-16
 
 - Secret-presence example prints only SET or UNSET and never the value (from obra/superpowers at bb92a77 (v7.0.0, MIT)).

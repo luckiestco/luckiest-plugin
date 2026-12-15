@@ -3,7 +3,7 @@ name: analytics
 description: When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions "set up tracking," "GA4," "Google Analytics," "conversion tracking," "event tracking," "UTM parameters," "tag manager," "GTM," "analytics implementation," "tracking plan," "how do I measure this," "track conversions," "attribution," "Mixpanel," "Segment," "consent mode," "server-side tracking," "are my events firing," or "analytics isn't working." Use this whenever someone asks how to know if something is working or wants to measure marketing results. For A/B test measurement, see luckiest-ab-testing.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   listing_id: luckiest-analytics
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps set up analytics tracking and measurement that provides actiona
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "f1cb04a5-ae1d-44bd-90c3-7c267e04a9eb", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "f1cb04a5-ae1d-44bd-90c3-7c267e04a9eb", installedSemver: "1.5.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-analytics", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-analytics", skill_version: "1.5.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -79,6 +79,20 @@ Before implementing tracking, understand:
   from the goal the brief states — the launch target, audience, revenue, or
   positioning objective — not only from what is operationally easiest.
   Name which stated goal each option serves and what it trades away.
+
+### 8. Findings Are Observed, Causes Are Hypotheses
+- A finding is something you can point at: the link, tag, trigger, setting, or
+  row that breaks a documented standard. Report it with its location and the
+  standard it breaks.
+- The symptom a defect would explain (a dip, a gap between two tools, a count
+  that looks wrong) is a hypothesis until the data shows the mechanism. Write
+  "consistent with" or "would explain," and name what would confirm it: a date
+  range to compare, a tag to fire in debug mode, a report to pull.
+- Something is clean only when it meets every documented standard, including
+  each list of allowed values. A well-formed `utm_source` that is not on the
+  permitted list fails. Check item by standard as a matrix, with a script when
+  there are more than a handful, and move anything that is "fine, with a note"
+  to the findings.
 
 ---
 
@@ -324,6 +338,8 @@ Include source, cohort dates, follow-up window, visitors, buyers, conversion rat
 - [ ] Conversions recorded correctly
 - [ ] No PII leaking
 - [ ] Bot and internal traffic filtered (see below)
+
+**If any check fails, go back before delivering:** fix the tag, trigger, or data-layer push (see Common Issues), then retest the event in GTM Preview Mode and GA4 DebugView. Rerun the whole checklist after the fix, since a trigger change can create duplicates elsewhere. If an event name or property doesn't match the tracking plan, correct it against Event Naming Conventions first. Don't publish the container or hand over the plan with a failing box, and list any check you couldn't run as unverified.
 
 ### Filter Bots and Internal Traffic
 

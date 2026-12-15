@@ -1,5 +1,11 @@
 # Changelog — luckiest-social
 
+## 1.8.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Listening: warns that reading LinkedIn or X through a logged-in account can get it restricted, and asks the user before browsing logged in.
+- Listening no longer assumes dev-browser is installed. It checks for a browser tool and has fallbacks.
+
 ## 1.7.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Reviewed replies and saves per 1,000 impressions as engagement quality checks.

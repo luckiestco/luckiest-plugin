@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-subagent-driven-development
 
+## 1.5.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- Branch guard before Task 1. Implementers get the plan's Goal and Global Constraints. Runs the plan's closing checks and lists deferred findings.
+
 ## 1.4.0 — 2026-11-18
 Upstream port: ideas from Tencent/LoopForge (MIT).
 

@@ -3,7 +3,7 @@ name: cro
 description: "When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature pages, lead capture forms, or contact forms. Also use when the user says 'CRO,' 'conversion rate optimization,' 'this page isn't converting,' 'improve conversions,' 'why isn't this page working,' 'my landing page sucks,' 'form abandonment,' 'nobody's converting,' 'low conversion rate,' or 'this page needs work.' Use this even if the user just shares a URL and asks for feedback. For signup/registration flows, see luckiest-signup. For post-signup activation, see luckiest-onboarding. For popups/modals, see luckiest-popups."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   listing_id: luckiest-cro
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill analyzes marketing pages and produces actionable recommendations to i
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "5273389c-5f29-4e4e-9068-03e7c3fe5f4c", installedSemver: "1.1.1" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "5273389c-5f29-4e4e-9068-03e7c3fe5f4c", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-cro", skill_version: "1.1.1", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-cro", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Reference Routing
 
@@ -26,6 +26,7 @@ Load the matching reference before recommending changes in these areas. Use the 
 |---|---|---|
 | Lead, contact, demo, or quote form abandonment; fields, validation, mobile forms | [form.md](references/form.md) | Field decisions, form layouts, errors, trust, measurement, and form-specific experiments |
 | Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use **luckiest-ab-testing** for test design and measurement |
+| Simplifying an existing page, hero, or form; a busy or cluttered screen; showing what a rewrite cut | [screen-simplification.md](references/screen-simplification.md) | Three answers test, and before and after counts of words, buttons, exits, and steps |
 
 ## Initial Assessment
 
@@ -55,6 +56,8 @@ Analyze the page across these dimensions, in order of impact:
 - Feature-focused instead of benefit-focused
 - Too vague or too clever (sacrificing clarity)
 - Trying to say everything instead of the most important thing
+
+For a busy screen, run the three answers test in [screen-simplification.md](references/screen-simplification.md).
 
 ### 2. Headline Effectiveness
 
@@ -88,6 +91,7 @@ Analyze the page across these dimensions, in order of impact:
 - Are the most important elements visually prominent?
 - Is there enough white space?
 - Do images support or distract from the message?
+- **Phone-first first screen:** At phone width before scrolling, are the promise, at least one proof point, and the phone number or primary action all visible?
 
 ### 5. Trust Signals and Social Proof
 
@@ -98,7 +102,7 @@ Analyze the page across these dimensions, in order of impact:
 - Review scores and counts
 - Security badges (where relevant)
 
-**Placement:** Near CTAs and after benefit claims
+**Placement:** Near CTAs, after benefit claims, and with at least one proof point visible on the first phone screen
 
 ### 6. Objection Handling
 
@@ -159,11 +163,13 @@ For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
 - Clear positioning for cold visitors
 - Quick path to most common conversion
 - Handle both "ready to buy" and "still researching"
+- Run the phone-first first screen check (section 4)
 
 ### Landing Page CRO
 - Message match with traffic source
 - Single CTA (remove navigation if possible)
 - Complete argument on one page
+- Run the phone-first first screen check (section 4)
 
 ### Pricing Page CRO
 - Clear plan comparison

@@ -1,5 +1,9 @@
 # Changelog — luckiest-analytics
 
+## 1.5.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Findings are observed and causes are hypotheses; failed validation checks must be fixed and rerun before delivery.
+
 ## 1.4.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Revenue per visitor by source, with matched cohorts and a decision rule.

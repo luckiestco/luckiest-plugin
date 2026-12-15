@@ -1,5 +1,12 @@
 # Changelog — luckiest-churn-prevention
 
+## 1.4.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Corrected the legal basis for easy cancellation: the FTC's 2024 Click-to-Cancel amendments were vacated in July 2025 and withdrawn in February 2026. ROSCA, Section 5 of the FTC Act, and state automatic-renewal laws apply. The advice to make cancelling as easy as signup stays.
+- Cancel requests: answer the request first, confirm only completed cancellations, and offer only what the business has approved.
+- Dunning drafts: use only dates, access changes, and data retention terms verified against the billing policy.
+
 ## 1.3.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

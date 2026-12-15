@@ -1,3 +1,13 @@
+## 0.1.77 — 2026-12-15 (npm luckiest-co 1.0.78)
+
+- coder-finishing-a-branch 1.3.0: never deletes files that were never committed. It lists them, asks, and keeps the worktree when there is no answer. From obra/superpowers v7.1.0 (#296).
+- coder-executing-plans 1.3.0 and coder-subagent-driven-development 1.5.0: create a branch before the first edit when on main or master, run the plan's closing checks, and report deferred findings (#296).
+- coder-brainstorming 1.8.0 and brainstorm: a small change shown whole in a message needs a yes but no design doc or plan. Fewer obvious questions (#296).
+- coder, coder-debugging, coder-git-worktrees, coder-requesting-code-review, coder-writing-plans, coder-writing-skills: minor bumps with superpowers v7.1.0 fixes (#296).
+- Upstream marketingskills (#295): 28 skills bumped a minor version. Corrected facts: FTC Click-to-Cancel amendments are vacated (churn-prevention), FAQ and HowTo schema no longer earn rich results (ai-seo, competitors, directory-submissions, seo-audit), Apple keyword field is 100 characters (aso), Performance Max asset counts (ad-creative), pipeline coverage is 1 ÷ win rate (revops), no invented example metrics (copy-editing, sales-enablement).
+- Upstream marketingskills (#295): new references. cold-email experiment design, readouts and sending operations. prospecting list sizing and signal testing. revops pipeline math. ads Meta default settings. ai-seo fact consistency. cro screen simplification.
+- emilkowalski/skills (#298), weave router (#297) and alien-space-of-science (#299): nothing to port, pinned.
+
 ## 0.1.76 — 2026-12-14 (npm luckiest-co 1.0.77)
 
 - Upstream marketingskills (#291): 11 skills bumped a minor version. New references: ads chatgpt-ads, emails price-change-sequence, launch launch-week. Gmail third-party Send As retirement in cold-email and emails, revenue per visitor in analytics, no product tour by default in onboarding.

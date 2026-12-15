@@ -1,5 +1,10 @@
 # Changelog — luckiest-competitors
 
+## 1.3.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Replaced the FAQ schema advice: Google stopped showing FAQ rich results on May 7, 2026. Keep visible Q&A sections for readers and use supported schema types that match the page.
+
 ## 1.2.0 — 2026-10-08
 Upstream sync with coreyhaines31/marketingskills dda3841 (issue #112).
 

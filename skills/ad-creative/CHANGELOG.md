@@ -1,5 +1,12 @@
 # Changelog — luckiest-ad-creative
 
+## 1.9.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Corrected Performance Max asset counts: 3 headlines minimum (15 max), 1 long headline minimum (5 max), 2 descriptions minimum (5 max), plus Google's Ad Strength recommendations.
+- Visual direction and audience insights count as claims and need a source, or are written as hypotheses.
+- An approved CTA is used character for character unless CTA variants are requested.
+
 ## 1.8.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Generative tools reference lists options by need instead of ranking vendors.

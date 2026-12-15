@@ -1,5 +1,10 @@
 # Changelog — luckiest-aso
 
+## 1.3.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Corrected the Apple keyword field limit: App Store Connect counts 100 characters per localization, not 100 bytes, so CJK and Arabic listings get the full 100.
+
 ## 1.2.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

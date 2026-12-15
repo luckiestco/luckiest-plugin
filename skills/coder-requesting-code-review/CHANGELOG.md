@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-requesting-code-review
 
+## 1.3.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- No duplicate review after each task when a plan executor already reviews it.
+
 ## 1.2.0 — 2026-12-06
 Upstream port: ideas from alibaba/open-code-review (Apache-2.0).
 

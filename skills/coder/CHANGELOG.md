@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder
 
+## 1.5.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- codex-tools: finishing-a-branch step reference corrected, and a warning about manual worktrees in the Codex App.
+
 ## 1.4.0 — 2026-11-18
 Upstream port: ideas from Tencent/LoopForge (MIT).
 

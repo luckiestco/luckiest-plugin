@@ -3,7 +3,7 @@ name: public-relations
 description: "When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests). Also use when the user mentions 'PR,' 'public relations,' 'press,' 'press release,' 'press coverage,' 'media outreach,' 'pitch a journalist,' 'get featured,' 'media list,' 'media kit,' 'press kit,' 'newsjacking,' 'news hijack,' 'HARO,' 'Qwoted,' 'Featured,' 'Help A Reporter,' 'reporter request,' 'tech press,' 'TechCrunch,' 'earned media,' 'thought leadership placement,' 'op-ed,' 'guest article,' 'press contacts,' 'how do I get press,' 'PR crisis,' 'crisis communications,' 'respond to backlash,' 'we got hacked,' 'data breach statement,' or 'holding statement.' Use this for earned media work — finding journalists, pitching stories, newsjacking, and responding to press requests. Also covers crisis response when something goes wrong. For startup/SaaS/AI directory submissions, see luckiest-directory-submissions. For product launches, see luckiest-launch. For social-media engagement, see luckiest-social. For cold-email outreach to prospects, see luckiest-cold-email."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-public-relations
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps the user get covered by journalists, podcasts, and newsletters 
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "6097afb9-1a08-4241-9c42-d623e9c90532", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "6097afb9-1a08-4241-9c42-d623e9c90532", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-public-relations", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-public-relations", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Starting
 
@@ -72,6 +72,8 @@ Four modes. Most teams over-index on one. Run at least three.
 **For proactive journalist pitching** — see [references/journalist-pitching.md](references/journalist-pitching.md)
 
 **For inbound press-request platforms (HARO, Qwoted, etc.)** — see [references/press-platforms.md](references/press-platforms.md)
+
+**For writing a press release, choosing where to distribute it, and getting it past a wire's editorial review**, see [references/press-releases.md](references/press-releases.md). A release is a record, not a pitch. It rarely earns coverage by itself.
 
 **For where to pitch (media outlets, podcasts, newsletters)** — see [references/media-outlets.md](references/media-outlets.md). For startup/SaaS/AI directories, use the separate `luckiest-directory-submissions` skill — different intent, different list.
 

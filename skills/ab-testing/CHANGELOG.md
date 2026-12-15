@@ -1,5 +1,9 @@
 # Changelog — luckiest-ab-testing
 
+## 1.3.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Keep shared levels identical in factorial designs, and log ad-platform setting changes as confounds.
+
 ## 1.2.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

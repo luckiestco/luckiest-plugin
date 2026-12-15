@@ -3,7 +3,7 @@ name: coder-git-worktrees
 description: Use when starting feature work that needs isolation from your current workspace, or before executing an implementation plan, to guarantee an isolated workspace exists. Sets up isolation via your platform's native worktree tools or a manual git worktree fallback, verifies the directory is gitignored, runs project setup, and confirms a clean test baseline. Trigger phrases include "set up a worktree", "isolate this work", "create an isolated workspace", "work on a separate branch safely", or before starting any multi-step implementation.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   listing_id: luckiest-coder-git-worktrees
   author: luckiest
 ---
@@ -26,7 +26,11 @@ Ensure work happens in an isolated workspace. Prefer your platform's native work
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 BRANCH=$(git branch --show-current)
+START_HEAD=$(git rev-parse --verify HEAD 2>/dev/null || echo unborn)
+printf 'GIT_DIR=%s\nGIT_COMMON=%s\nBRANCH=%s\nSTART_HEAD=%s\n' "$GIT_DIR" "$GIT_COMMON" "$BRANCH" "$START_HEAD"
 ```
+
+Keep the printed `START_HEAD`. Step 1a needs it if a native tool creates the worktree.
 
 **Submodule guard:** `GIT_DIR != GIT_COMMON` is also true inside git submodules. Before concluding "already in a worktree," verify you are not in a submodule:
 
@@ -55,9 +59,25 @@ Honor any existing declared preference without asking. If the user declines cons
 
 ### 1a. Native Worktree Tools (preferred)
 
-The user has asked for an isolated workspace (Step 0 consent). Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it and skip to Step 2.
+The user has asked for an isolated workspace (Step 0 consent). Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, or a `--worktree` flag. If you do, use it (pass `START_HEAD` if it accepts a base ref), then verify the base commit below before Step 2.
 
 Native tools handle directory placement, branch creation, and cleanup automatically. Using `git worktree add` when you have a native tool creates phantom state your harness can't see or manage.
+
+**Work in the new worktree.** Some tools move your session into it. Others leave you in your current checkout and return the new path. Run the check below, Steps 2 and 3, and all later work in the new path.
+
+**Verify the base commit.** Skip this if `START_HEAD` is `unborn`. A native tool may start from the remote default branch and leave behind unpushed local commits, such as a plan you just wrote. In the new worktree, with the printed value filled in:
+
+```bash
+if [ "$(git rev-parse HEAD)" != "<START_HEAD>" ]; then
+    if git merge-base --is-ancestor HEAD "<START_HEAD>"; then
+        git merge --ff-only "<START_HEAD>"
+    elif ! git merge-base --is-ancestor "<START_HEAD>" HEAD; then
+        echo "DIVERGED: worktree=$(git rev-parse --short HEAD) start=<START_HEAD>"
+    fi
+fi
+```
+
+If it prints `DIVERGED:` or the fast-forward fails, stop and ask the user which commit to build on. Do not reset anything.
 
 Only proceed to Step 1b if you have no native worktree tool available.
 
@@ -82,13 +102,15 @@ Follow this priority order. Explicit user preference always beats observed files
 
 #### Safety Verification (project-local directories only)
 
-**MUST verify directory is ignored before creating worktree:**
+Skip this check when the chosen directory is outside the repository.
+
+**MUST verify the directory you chose is ignored before creating the worktree:**
 
 ```bash
-git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
+git check-ignore -q "<chosen-dir>/"
 ```
 
-**If NOT ignored:** Add to .gitignore, commit the change, then proceed.
+**If NOT ignored (exit 1):** Add to .gitignore, commit the change, then proceed.
 
 **Why critical:** Prevents accidentally committing worktree contents to repository.
 
@@ -96,10 +118,11 @@ git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/d
 
 ```bash
 # Determine path based on chosen location
-path="$LOCATION/$BRANCH_NAME"
+# (not named "path": in zsh that overwrites PATH)
+worktree_path="$LOCATION/$BRANCH_NAME"
 
-git worktree add "$path" -b "$BRANCH_NAME"
-cd "$path"
+git worktree add "$worktree_path" -b "$BRANCH_NAME"
+cd "$worktree_path"
 ```
 
 **Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
@@ -117,7 +140,7 @@ if [ -f Cargo.toml ]; then cargo build; fi
 
 # Python
 if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-if [ -f pyproject.toml ]; then poetry install; fi
+if [ -f poetry.lock ] || grep -q '\[tool\.poetry\]' pyproject.toml 2>/dev/null; then poetry install; fi
 
 # Go
 if [ -f go.mod ]; then go mod download; fi
@@ -160,6 +183,7 @@ Ready to implement <feature-name>
 | Permission error on create | Sandbox fallback, work in place |
 | Tests fail during baseline | Report failures + ask |
 | No package.json/Cargo.toml | Skip dependency install |
+| Plan touches several repos | One worktree per repo, same branch name |
 
 ## Common Mistakes
 
@@ -209,7 +233,7 @@ Ready to implement <feature-name>
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "5d932bcb-3dab-4b66-915e-4dffbec3ef59", installedSemver: "1.1.0" }`.
+`{ listingId: "5d932bcb-3dab-4b66-915e-4dffbec3ef59", installedSemver: "1.2.0" }`.
 If it returns `upToDate: false`, surface the `notice` to the user. Do nothing if `upToDate: true`.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-git-worktrees", skill_version: "1.1.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-git-worktrees", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.

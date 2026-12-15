@@ -1,5 +1,11 @@
 # Changelog — luckiest-product-marketing
 
+## 1.3.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Multi-client layout: one folder per client, so an agency does not overwrite the default context document.
+- Optional brand values guidance in references/brand-voice.md: each value needs a cost and a place it is enforced. The document template is unchanged.
+
 ## 1.2.0 — 2026-10-21
 From coreyhaines31/marketingskills at 06d647e (issue #213, MIT).
 - Voice attributes with means, doesn't mean, and a real line. New references/brand-voice.md.

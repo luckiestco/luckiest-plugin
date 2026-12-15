@@ -3,7 +3,7 @@ name: competitors
 description: "Creates competitor comparison and alternative pages for SEO, AI answer engines, and sales enablement. Use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' 'best alternative to X,' 'competitive landing pages,' 'how do we compare to X,' 'competitor teardown,' 'audit our competitor pages,' 'are our comparison pages out of date,' or 'competitive asset audit.' Handles content that positions a product against competitors across four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. For auditing existing competitor claims (not researching competitors from scratch, which is luckiest-competitor-profiling, and not technical SEO on these pages, which is luckiest-seo-audit), use the asset audit here. For internal battle cards and sales-specific competitor docs, see luckiest-sales-enablement."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   listing_id: luckiest-competitors
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill builds competitor comparison and alternative pages that rank for comp
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "60fdbf13-4d85-49b9-9579-0776d6da0e7e", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "60fdbf13-4d85-49b9-9579-0776d6da0e7e", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-competitors", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-competitors", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -110,7 +110,7 @@ Comparison and "best alternative" queries are increasingly answered by ChatGPT, 
 - Put a direct, self-contained answer near the top (the TL;DR doubles as the extractable snippet).
 - Use clean comparison tables and clear category headings so engines can lift structured facts.
 - State concrete, sourced numbers (pricing, limits) rather than vague superlatives.
-- Consider FAQ schema for questions like "What is the best alternative to [Competitor]?" (see luckiest-schema).
+- Answer questions like "What is the best alternative to [Competitor]?" in a visible Q&A section. Do not add `FAQPage` markup expecting an AI citation lift.
 
 ---
 
@@ -161,7 +161,7 @@ Apply the Evidence Discipline rules above to every claim, including those in int
 | Competitor vs Competitor | [A] vs [B], [B] vs [A] |
 
 - **Internal linking**: link between related comparison pages; link from feature pages to relevant comparisons; create a hub page linking to all competitor content.
-- **Schema markup**: consider FAQ schema for common "best alternative to [Competitor]" questions.
+- **Schema markup**: check the Google feature-support guidance in **luckiest-schema** first. Google stopped showing FAQ rich results on May 7, 2026 (see its [documentation updates](https://developers.google.com/search/updates)) and states that ["Structured data isn't required for generative AI search"](https://developers.google.com/search/docs/appearance/ai-features). Use supported types that match visible content, such as `Product`, `SoftwareApplication`, `BreadcrumbList`, or `Organization`.
 
 ---
 
@@ -194,5 +194,5 @@ After producing a competitor data file or comparison page set, offer once: "Want
 - **luckiest-programmatic-seo**: building competitor pages at scale
 - **luckiest-copywriting**: writing compelling comparison copy
 - **luckiest-seo-audit**: optimizing competitor pages
-- **luckiest-schema**: FAQ and comparison schema
+- **luckiest-schema**: supported structured data and Google feature-support guidance
 - **luckiest-sales-enablement**: battle cards and internal sales collateral, decks, and objection docs

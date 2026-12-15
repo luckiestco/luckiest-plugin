@@ -1,5 +1,9 @@
 # Changelog — luckiest-sales-enablement
 
+## 1.5.0 — 2026-12-15
+
+- From coreyhaines31/marketingskills at 913b902 (issue #295, MIT). Replaced the made-up 80% example stat with a verified-metric placeholder and a workflow-outcome fallback.
+
 ## 1.4.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

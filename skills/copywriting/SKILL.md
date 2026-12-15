@@ -3,7 +3,7 @@ name: copywriting
 description: "Writes, rewrites, and improves conversion marketing copy for any page — homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Use when the user says 'write copy for,' 'improve this copy,' 'rewrite this page,' 'marketing copy,' 'headline help,' 'CTA copy,' 'value proposition,' 'tagline,' 'subheadline,' 'hero section copy,' 'above the fold,' 'this copy is weak,' 'make this more compelling,' or 'help me describe my product.' Use whenever someone is working on website text that needs to persuade or convert. For email copy, see luckiest-emails. For popup copy, see luckiest-popups. For editing existing copy, see luckiest-copy-editing. For the offer underneath the copy (bonuses, guarantees, value framing), see luckiest-offers."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-copywriting
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill drives an expert conversion copywriter. The goal is to write marketin
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "56b1b8dd-a19e-4056-89c1-c476aefcf08b", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "56b1b8dd-a19e-4056-89c1-c476aefcf08b", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-copywriting", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-copywriting", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Writing
 
@@ -131,6 +131,15 @@ a written guarantee policy, a certification, a citable study or dataset.
 A declined claim with an unlock path is an action item for the client;
 without one it's a dead end.
 
+Four ways an unsupported claim gets back into the copy:
+
+- **A condition dropped from a fact.** "Up to 40% off annual plans" can't become "Up to 40% off" in the headline with the condition in a footnote. The headline is read alone. Cutting hedges ("almost," "very") never means cutting a fact's own condition.
+- **An implication stated as a fact.** "Syncs every hour" doesn't supply "always up to date." "SOC 2 Type II" doesn't supply "bank-grade security." Write what the source states. Absolutes ("every," "always," "zero") also need a source that states them.
+- **A softer version of a declined claim.** A review count you can't cite doesn't return as "trusted by many," or a guarantee as "usually there fast." If a line only works because the reader infers the declined claim, it is the declined claim.
+- **A credential nobody supplied.** "Licensed," "certified," "expert," and "trained" are claims about the people. With no credential in the source, describe what the service does and leave out who does it.
+
+A rationale or annotation is held to the same standard as the copy it explains.
+
 ---
 
 ## Writing Style Rules
@@ -224,6 +233,11 @@ Puns and wit make copy memorable—but only if it fits the brand and doesn't und
 
 ### Above the Fold
 
+**Eyebrow (optional)**
+- One short line above the H1 that names the category and audience: "Affiliate and referral software for SaaS"
+- It answers "what is this?" so the headline is free to make the promise
+- 3-7 words, no slogan, no second headline
+
 **Headline**
 - The single most important message
 - Communicate core value proposition
@@ -259,6 +273,15 @@ Puns and wit make copy memorable—but only if it fits the brand and doesn't und
 | Objection Handling | FAQ, comparisons, guarantees |
 | Final CTA | Recap value, repeat CTA, risk reversal |
 
+### Eyebrows
+
+A page gets eyebrows in two places only:
+
+1. **Above the hero H1**, naming the category and audience (see Above the Fold).
+2. **On feature sections**, where the eyebrow is the feature's name ("Automatic payouts") and the headline under it is the benefit, outcome, or value of that feature ("Partners get paid without you approving each run").
+
+Everywhere else, the heading stands alone. Eyebrows stacked over every section ("HOW IT WORKS," "PRICING," "WHY US") are a template habit and read as AI. Write the eyebrow in sentence case. Whether it displays in uppercase is the brand's design choice.
+
 **For detailed section types and page templates**: See [references/copy-frameworks.md](references/copy-frameworks.md)
 
 ---
@@ -281,6 +304,18 @@ Examples:
 - "Start My Free Trial"
 - "Get the Complete Checklist"
 - "See Pricing for My Team"
+
+### On a Page You Build, the CTA Works
+
+When the deliverable is a built page (HTML, a component, a template), the primary CTA is a control a visitor can use: a link to the destination the brief or brand supplies (a URL, or `tel:` / `mailto:` when that is what the brief gives), or a form's own submit button. A placeholder (`#`, `example.com`, "TBD") is not a destination.
+
+With no destination supplied:
+
+- Link the CTA to a section the page already has, such as its closing "next step" section, and repeat the CTA there
+- Keep a form's fields, submit button, and `method="post"`, and don't script a fake success state
+- Tell the owner which link or form `action` to swap, in a code comment or the hand-off note, where the visitor won't read it
+
+Never ship the CTA disabled, or beside copy saying the action is unavailable, because you lack a URL. A limit the brief states (a date, a region, a waitlist) is a fact and stays next to the CTA. A missing URL is a note for the owner, and never a reason to invent one.
 
 ---
 

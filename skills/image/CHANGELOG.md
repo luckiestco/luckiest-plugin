@@ -1,5 +1,11 @@
 # Changelog — luckiest-image
 
+## 1.5.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Code-built product UI as the alternative when a real screenshot won't work. Real screenshots stay the first choice, and AI-generated UI stays ruled out.
+- Chinese social formats added to the model decision tree, with a warning to check Chinese glyphs by eye.
+
 ## 1.4.0 — 2026-12-03
 
 - From coreyhaines31/marketingskills (17772c7 to 68882ca, MIT): Applied upstream wording and reference updates that fit this fork.

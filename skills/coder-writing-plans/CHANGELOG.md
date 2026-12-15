@@ -1,5 +1,10 @@
 # Changelog — luckiest-coder-writing-plans
 
+## 1.5.0 — 2026-12-15
+From obra/superpowers v7.1.0 at 522986d (issue #296, MIT).
+
+- Plan template leaves the executor open, names files by path without line numbers, and drops the `feat:` prefix from the sample commit.
+
 ## 1.4.0 — 2026-11-18
 Upstream port: ideas from Tencent/LoopForge (MIT).
 

@@ -3,7 +3,7 @@ name: onboarding
 description: Optimizes post-signup onboarding, user activation, first-run experience, and time-to-value so signups turn into retained users. Use when the user mentions "onboarding flow," "activation rate," "user activation," "first-run experience," "empty states," "onboarding checklist," "aha moment," "new user experience," "users aren't activating," "nobody completes setup," "low activation rate," "users sign up but don't use the product," "time to value," "first session experience," "trial-to-paid conversion," "free trial activation," "reverse trial," "app onboarding screens," or "permission priming." Use whenever users are signing up but not sticking around. For signup/registration optimization, see luckiest-signup. For ongoing email sequences, see luckiest-emails.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   listing_id: luckiest-onboarding
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill helps users reach their "aha moment" as fast as possible and build ha
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "a3341473-15c3-47d4-ba95-f5954e76e294", installedSemver: "1.2.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "a3341473-15c3-47d4-ba95-f5954e76e294", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-onboarding", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-onboarding", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Initial Assessment
 
@@ -46,6 +46,8 @@ Interactive > Tutorial. Doing the thing > Learning about the thing.
 
 ### 4. Progress Creates Motivation
 Show advancement. Celebrate completions. Make the path visible.
+
+**Endowed progress:** people persist more when progress already appears started, with the same remaining work. In Nunes and Drèze's car-wash study, cards with 2 of 10 stamps pre-filled were redeemed 34% of the time vs. 19% for blank 8-stamp cards (8 purchases needed either way). Treat a head start in your checklist as a hypothesis to test. The study doesn't measure a SaaS uplift.
 
 ---
 
@@ -205,6 +207,8 @@ For each issue: Finding → Impact → Recommendation → Priority
 - Empty state copy
 - Email sequence triggers
 - Metrics plan
+
+**Check before delivering:** name the activation event with its cohort and observation windows. If activation is undefined, or rests on a correlation from immature cohorts, return to Defining Activation before recommending flow changes. Then confirm that every checklist item, empty state, and prompt leads toward that event, and that the metrics plan reports activation rate and time to activation by cohort.
 
 ---
 

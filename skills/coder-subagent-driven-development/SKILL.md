@@ -3,7 +3,7 @@ name: coder-subagent-driven-development
 description: Use when executing an implementation plan of mostly-independent tasks in the current session — dispatches a fresh implementer subagent per task, a spec+quality review after each, and a broad whole-branch review at the end. Trigger on "execute this plan", "run the plan with subagents", "implement these tasks one by one", or after writing a plan when you want same-session execution with review gates rather than a parallel session.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   listing_id: luckiest-coder-subagent-driven-development
   author: luckiest
 ---
@@ -86,6 +86,10 @@ digraph process {
     "Dispatch final code reviewer subagent (../luckiest-coder-requesting-code-review/code-reviewer.md)" -> "Use luckiest-coder-finishing-a-branch";
 }
 ```
+
+## Branch Guard
+
+Implementers commit on the branch you are on. Run `git branch --show-current` before the first edit. If it prints `main` or `master`, create a branch for this plan first (a worktree via luckiest-coder-git-worktrees, or at least `git switch -c <plan-file-basename>`) and make every commit there. This needs no permission, so do it and keep going. Commit on main only when the user has said in so many words to work on main. "Execute the plan", "implement it" and "go ahead" ask for the work, not for it to land on main. Name the branch in your final message.
 
 ## Pre-Flight Plan Review
 
@@ -181,7 +185,9 @@ and is re-read on every later turn. Hand artifacts over as files:
   brief path, introduced as "read this first — it is your requirements,
   with the exact values to use verbatim"; (3) interfaces and decisions
   from earlier tasks that the brief cannot know; (4) your resolution of
-  any ambiguity you noticed in the brief; (5) the report-file path and
+  any ambiguity you noticed in the brief; (5) the plan's Goal and Global
+  Constraints, copied verbatim, because the brief holds only the task
+  section and these bind every task; (6) the report-file path and
   report contract. Exact values (numbers, magic strings, signatures, test
   cases) appear only in the brief.
 - **Report file:** name the implementer's report file after the brief
@@ -212,7 +218,14 @@ a ledger file, not only in todos.
   when your context no longer remembers creating them. After compaction,
   trust the ledger and `git log` over your own recollection.
 - `git clean -fdx` will destroy the ledger (it's git-ignored scratch); if
-  that happens, recover from `git log`.
+  that happens, recover completed tasks from `git log`. Deferred findings
+  are not in git and are lost.
+
+## Before the Final Review
+
+No task is responsible for the plan's own closing sections (any plan-level heading after the last task). The last brief may include their text, but run them yourself: run every check they name and compare each `Expected:` line. Notes about writing or handing off the plan are not steps. Dispatch a fix subagent if one fails, then build the whole-branch review package.
+
+In your final message, list every finding you deferred or parked. The finishing skill copies that list into the PR.
 
 ## Prompt Templates
 
@@ -259,7 +272,7 @@ A worked run is in `references/example-workflow.md`. Read it only if the steps a
 ## Red Flags
 
 **Never:**
-- Start implementation on main/master branch without explicit user consent
+- Commit to main/master without explicit user consent (see Branch Guard)
 - Skip task review, or accept a report missing either verdict (spec compliance AND task quality are both required)
 - Proceed with unfixed issues
 - Dispatch multiple implementation subagents in parallel (conflicts)
@@ -320,7 +333,7 @@ is unavailable.
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "7b994606-94cb-45a9-876d-1b5ecb856596", installedSemver: "1.4.0" }`.
+`{ listingId: "7b994606-94cb-45a9-876d-1b5ecb856596", installedSemver: "1.5.0" }`.
 If it returns `upToDate: false`, surface the `notice` to the user. Do nothing if `upToDate: true`.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-subagent-driven-development", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-subagent-driven-development", skill_version: "1.5.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.

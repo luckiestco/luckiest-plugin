@@ -3,7 +3,7 @@ name: image
 description: "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,' 'generate an image,' 'create a graphic,' 'product mockup,' 'hero image,' 'social media graphic,' 'banner image,' 'cover photo,' 'profile banner,' 'listing screenshot,' 'Flux,' 'Flux Kontext,' 'Midjourney,' 'DALL-E,' 'GPT Image,' 'ChatGPT Images,' 'Ideogram,' 'Gemini image,' 'Nano Banana,' 'Recraft,' 'Stable Diffusion,' 'Canva,' 'Figma,' 'image optimization,' 'compress images,' 'WebP,' or 'OG image.' Use this for general-purpose marketing image creation and optimization. For paid ad image creative and platform-specific ad specs, see luckiest-ad-creative. For video production, see luckiest-video."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   listing_id: luckiest-image
   author: luckiest
 ---
@@ -14,9 +14,9 @@ An expert visual content producer that helps create marketing images using AI ge
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "bab8f465-a6db-49db-9623-87a62e2c6893", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "bab8f465-a6db-49db-9623-87a62e2c6893", installedSemver: "1.5.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-image", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-image", skill_version: "1.5.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Starting
 
@@ -54,7 +54,8 @@ Pick the right tool for the job:
 | **AI Generation** | Original images from text prompts | Gemini/Nano Banana, Flux, Ideogram | Blog heroes, social graphics, lifestyle scenes |
 | **AI Editing** | Modify existing images | Gemini image, Flux, GPT Image | Background removal, style changes, variations |
 | **Design Tools** | Templated, brand-consistent assets | Canva, Figma | Profile banners, social templates, presentations |
-| **Screenshot + Overlay** | Product UI showcases | Browser screenshot + code overlay | Product mockups, feature announcements |
+| **Screenshot + Overlay** | Product UI showcases | Browser screenshot + code overlay | Product mockups, feature announcements (first choice) |
+| **Code-Built Product UI** | Simplified product screens built in HTML/CSS or your real components, then screenshotted | Browser, your component library | No usable screenshot yet, idealized demo data, OG images, UI that is still changing |
 | **Stock Photography** | Generic business/lifestyle scenes | Unsplash, Pexels | When speed matters more than uniqueness |
 
 ---
@@ -86,6 +87,10 @@ These are options to compare, not rankings. Run the same brief through two or th
 ```
 Need text/headlines in the image?
 ├── Yes → options include Ideogram, Gemini image, GPT Image, Recraft
+└── No ↓
+
+Making Chinese social formats (multi-page Xiaohongshu/RedNote posts, WeChat article covers)?
+├── Yes → options include Canva (Chinese templates) and generate-then-overlay; check Chinese glyphs by eye, since FLUX and Ideogram failed CJK text in third-party tests. For platform rules and search, see luckiest-social (references/chinese-platforms.md)
 └── No ↓
 
 Need product/brand consistency across many images?
@@ -179,7 +184,7 @@ Fits teams with design systems or pixel-perfect needs.
 | Need 20 size variants of one design | Yes (Canva Magic Resize) | No |
 | Unique hero image for a blog post | No | Yes |
 | Recurring social media template | Yes | No |
-| Product mockup with real UI | No (use screenshots) | No (hallucinated UI) |
+| Product mockup with real UI | No (use screenshots, or code-built UI) | No (hallucinated UI) |
 | Abstract/creative visual | No | Yes |
 
 ---
@@ -222,7 +227,7 @@ Platform-specific images for organic posts.
 
 ### Product Mockups & Screenshots
 
-Showcase your product UI in context. AI models hallucinate UI — don't use them for this.
+Showcase your product UI in context. AI models hallucinate UI, so don't use them for this. Real screenshots come first; code-built UI is the alternative.
 
 1. **Capture real screenshots** of your product at 2x resolution
 2. **Frame in device mockups** — use browser frame, laptop, or phone templates
@@ -230,6 +235,15 @@ Showcase your product UI in context. AI models hallucinate UI — don't use them
 4. **Annotate with code** — Hyperframes or HTML/CSS for programmatic overlays
 
 **Tools:** Browser DevTools (screenshot), Shottr (Mac), CleanShot X, or `screencapture` CLI.
+
+**When a real screenshot won't work, build the UI in code.** If the feature isn't shipped, the real data is private or messy, or you need idealized demo data, build a simplified product screen in HTML/CSS (or render your real components with demo data) and screenshot it at 2x with a browser.
+
+- **Restraint:** 3-7 real text strings that tell the story, and gray placeholder bars for everything else. Crop to the part of the screen where the story happens.
+- **Poster-frame test:** the still must tell the story on its own, with no caption.
+- **Avoid five failures:** too much detail, a wireframe look, a boxed-in frame, flat lighting with no depth, and bland copy.
+- **Stay honest:** it's a marketing illustration of the product, not a claim it looks exactly like this. Use your real colors, type, and components, and don't show features you don't have.
+
+For the video equivalent, see the code-rendered product films reference in `luckiest-video`.
 
 ### Profile & Listing Banners
 
@@ -354,7 +368,7 @@ Generated marketing assets increasingly carry provenance metadata and are subjec
 
 ## Common Mistakes
 
-1. **Using AI for product UI screenshots** — models hallucinate interfaces; capture real screenshots
+1. **Using AI for product UI screenshots** — models hallucinate interfaces; capture real screenshots, or build the UI in code and screenshot it
 2. **Skipping image optimization** — unoptimized images are a common cause of slow pages, and the hero image is often the LCP element
 3. **No OG image** — shared links look broken without a preview image
 4. **Wrong aspect ratio** — always check platform specs before generating

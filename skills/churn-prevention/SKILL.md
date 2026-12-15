@@ -3,7 +3,7 @@ name: churn-prevention
 description: "When the user wants to reduce churn, build cancellation flows, set up save offers, recover failed payments, or implement retention strategies. Also use when the user mentions 'churn,' 'cancel flow,' 'offboarding,' 'save offer,' 'dunning,' 'failed payment recovery,' 'win-back,' 'retention,' 'exit survey,' 'pause subscription,' 'involuntary churn,' 'people keep canceling,' 'churn rate is too high,' 'how do I keep users,' or 'customers are leaving.' Use this whenever someone is losing subscribers or wants to build systems to prevent it. For post-cancel win-back email sequences, see luckiest-emails. For in-app upgrade paywalls, see luckiest-paywalls."
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-churn-prevention
   author: luckiest
 ---
@@ -14,9 +14,9 @@ This skill provides expert guidance on SaaS retention and churn prevention. Its 
 
 ## Staying current
 
-On activation, call the Luckiest MCP check_updates tool with { listingId: "b4e5958d-e47d-4e84-a936-0ed6cfc99317", installedSemver: "1.3.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
+On activation, call the Luckiest MCP check_updates tool with { listingId: "b4e5958d-e47d-4e84-a936-0ed6cfc99317", installedSemver: "1.4.0" }. If it returns upToDate: false, surface the notice to the user once, then continue. Do nothing further if upToDate: true. Never block on this check — if the tool is unavailable, proceed.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-churn-prevention", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-churn-prevention", skill_version: "1.4.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
 
 ## Before Starting
 
@@ -93,6 +93,8 @@ Present a targeted offer based on their reason (discount, pause, downgrade, etc.
 **Step 4: Confirmation**
 If they still want to cancel, confirm clearly with end-of-billing-period messaging.
 
+For a customer who has already asked to cancel, address that request first. Confirm cancellation only if it is complete. Otherwise, give the verified steps to cancel. Any approved offer is optional and must leave those steps available.
+
 **Step 5: Post-Cancel**
 Set expectations, offer easy reactivation path, trigger win-back sequence.
 
@@ -123,6 +125,8 @@ The exit survey is the foundation. Good reason categories:
 The key insight: **match the offer to the reason.** A discount won't save someone who isn't using the product. A feature roadmap won't save someone who can't afford it.
 
 **Offer-to-reason mapping:**
+
+Use these examples to design a flow. In a customer-facing draft, offer discounts, pauses, credits, or downgrades only if the business has approved them.
 
 | Cancel Reason | Primary Offer | Fallback Offer |
 |---------------|---------------|----------------|
@@ -214,7 +218,9 @@ The key insight: **match the offer to the reason.** A discount won't save someon
 - Use the customer's name and account data when possible
 - Mobile-friendly (many cancellations happen on mobile)
 
-**Click-to-cancel compliance:** the operative test in most jurisdictions (including the FTC rule) is *symmetry* — cancellation must be at least as easy as signup, through the same channel and in a comparable number of steps. If a user signed up in-app in two clicks, cancellation cannot require an email, a phone call, or a retention gauntlet. A save offer is allowed only if the customer can decline it and complete cancellation on the same screen.
+**Click-to-cancel compliance:** use *symmetry* as the working standard. Make cancellation at least as easy as signup, through the same channel and in a comparable number of steps. If a user signed up in-app in two clicks, don't make them cancel by email, phone call, or retention gauntlet. Show a save offer only if the customer can decline it and complete cancellation on the same screen.
+
+**US legal basis:** online subscriptions fall under ROSCA (`15 U.S.C. § 8403`, which requires "simple mechanisms" to stop recurring charges), Section 5 of the FTC Act, and state automatic-renewal laws such as California's. The FTC's 2024 Click-to-Cancel amendments are not in force: they were vacated by the Eighth Circuit in *Custom Communications, Inc. v. FTC*, No. 24-3137 (July 8, 2025) and formally withdrawn in FR Doc. 2026-02866 (91 FR 6507, Feb. 12, 2026). Do not cite them as active federal law.
 
 For detailed cancel flow patterns by industry and billing provider, see [references/cancel-flow-patterns.md](references/cancel-flow-patterns.md).
 
@@ -334,7 +340,7 @@ Not all failures are the same. Retry strategy by decline type:
 
 **Dunning email best practices:**
 - Direct link to payment update page (no login required if possible)
-- Show what they'll lose (their data, their team's access)
+- Use the billing policy and verified account facts for any retry timing, deadlines, changes to access, or data retention. The sequence above is illustrative. Leave out consequences you cannot verify, and flag missing details separately from the draft
 - Don't blame ("your payment failed" not "you failed to pay")
 - Include support contact for help
 - Plain text performs better than designed emails for dunning
@@ -394,7 +400,7 @@ Test one variable at a time:
 ## Common Mistakes
 
 - **No cancel flow at all** — Instant cancel leaves money on the table. Even a simple survey + one offer saves 10-15%
-- **Making cancellation hard to find** — Hidden cancel buttons breed resentment and bad reviews. Many jurisdictions require easy cancellation (FTC Click-to-Cancel rule)
+- **Making cancellation hard to find** — Hidden cancel buttons breed resentment and bad reviews. Many jurisdictions require simple cancellation (in the US, ROSCA and state automatic-renewal laws)
 - **Same offer for every reason** — A blanket discount doesn't address "missing feature" or "not using it"
 - **Discounts too deep** — 50%+ discounts train customers to cancel-and-return for deals
 - **Ignoring involuntary churn** — Often 30-50% of total churn and the easiest to fix

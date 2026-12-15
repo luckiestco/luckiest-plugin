@@ -1,5 +1,15 @@
 # Changelog — luckiest-ai-seo
 
+## 1.8.0 — 2026-12-15
+From coreyhaines31/marketingskills at 913b902 (issue #295, MIT).
+
+- Corrected FAQ and HowTo schema advice across the skill: Google stopped showing FAQ rich results on May 7, 2026 and retired HowTo in September 2023, and no well-documented study isolates an AI citation lift from `FAQPage` markup. Use visible FAQ sections and supported schema types.
+- New reference `fact-consistency.md`: check that your own pages, docs, profiles, and site chat state the same price, trial, and contract facts.
+- Crawler check: `robots.txt` 4xx and 5xx meaning, and how to read CDN or WAF blocks.
+- Removed a source link flagged by a security scanner and kept its dated findings as text.
+- How AI search works moved to `references/how-ai-search-works.md` to keep SKILL.md under 500 lines.
+- Held: upstream's `check-ai-crawlers.mjs` script (network calls).
+
 ## 1.7.0 — 2026-12-14
 
 - From coreyhaines31/marketingskills (68882ca to b985a4d, MIT): Generative AI reports now show clicks and CTR; EEA aggregator and supplier eligibility; substantive-edit rule for update dates.

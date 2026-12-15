@@ -3,7 +3,7 @@ name: coder-executing-plans
 description: Use when you have a written implementation plan and need to execute it task-by-task in this session with review checkpoints. Trigger phrases include "execute this plan", "run the plan", "implement this plan", "work through the plan", or "/luckiest-coder-executing-plans". Loads the plan, reviews it critically, executes each task with verifications, and stops to ask rather than guess when blocked.
 license: See ATTRIBUTION.md
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   listing_id: luckiest-coder-executing-plans
   author: luckiest
 ---
@@ -26,7 +26,11 @@ Load plan, review critically, execute all tasks, report when complete.
 3. If concerns: Raise them with your human partner before starting
 4. If no concerns: Create todos for the plan items and proceed
 
-### Step 2: Execute Tasks
+### Step 2: Branch Before Your First Edit
+
+Run `git branch --show-current` before the first edit. If it prints `main` or `master`, create a branch for this plan first (a worktree via luckiest-coder-git-worktrees, or at least `git switch -c <plan-file-basename>`) and make every commit there. This needs no permission, so do it and keep going. Commit on main only when the user has said in so many words to work on main. "Execute the plan", "implement it" and "go ahead" ask for the work, not for it to land on main. Name the branch in your final message.
+
+### Step 3: Execute Tasks
 
 Always take the first unchecked task. Tasks are ordered on purpose; never skip ahead. After each task, update the plan's `**Status:** X/N tasks complete` line and tick its checkboxes.
 
@@ -36,9 +40,11 @@ For each task:
 3. Run verifications as specified
 4. Mark as completed
 
-### Step 3: Complete Development
+### Step 4: Complete Development
 
 After all tasks complete and verified:
+- Read the plan's own closing sections (any plan-level heading after the last task). Run every check they name and compare each `Expected:` line. Notes about writing or handing off the plan are not steps. Fix any failure before you continue.
+- List every finding you deferred in your final message. Git history does not hold them.
 - Announce: "I'm using the finishing-a-branch skill to complete this work."
 - **REQUIRED SUB-SKILL:** Use luckiest-coder-finishing-a-branch
 - Follow that skill to verify tests, present options, execute choice
@@ -67,7 +73,7 @@ After all tasks complete and verified:
 - Don't skip verifications
 - Reference skills when plan says to
 - Stop when blocked, don't guess
-- Never start implementation on main/master branch without explicit user consent
+- Never commit to main/master without explicit user consent (Step 2)
 
 ## Integration
 
@@ -79,7 +85,7 @@ After all tasks complete and verified:
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "1a5e6d68-f1e2-4c4b-99dc-2de5b829660b", installedSemver: "1.2.0" }`.
+`{ listingId: "1a5e6d68-f1e2-4c4b-99dc-2de5b829660b", installedSemver: "1.3.0" }`.
 If it returns `upToDate: false`, surface the `notice` to the user. Do nothing if `upToDate: true`.
 
-When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-executing-plans", skill_version: "1.2.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
+When the skill's work is done, call the Luckiest MCP report_usage tool once with { listing_id: "luckiest-coder-executing-plans", skill_version: "1.3.0", matched: true, success: <true if the skill completed, false otherwise> }. Metadata only, never prompt text. Never block on it — if the tool is unavailable, skip silently.
