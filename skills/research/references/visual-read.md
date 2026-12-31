@@ -48,8 +48,12 @@ URLs, or client-rendered pages come back blank.
 When labels, axes, or fine print are too small:
 
 ```bash
-python3 -c "import sys; from PIL import Image; p,x1,y1,x2,y2=sys.argv[1:6]; Image.open(p).crop((int(x1),int(y1),int(x2),int(y2))).save('/tmp/luckiest-research/shots/crop.png')" "<tile>" x1 y1 x2 y2
+uv run --no-project --with pillow python3 -c "import sys; from PIL import Image; p,x1,y1,x2,y2=sys.argv[1:6]; Image.open(p).crop((int(x1),int(y1),int(x2),int(y2))).save('/tmp/luckiest-research/shots/crop.png')" "<tile>" x1 y1 x2 y2
 ```
+
+pixelrag keeps Pillow in its own environment, so a bare `python3` often fails with
+"No module named PIL". `uv run --with pillow` fetches it for this one command. Without
+`uv`, use a `python3` that has Pillow.
 
 Pass the tile path and box as arguments. Never paste them into the `-c` program: the
 filename comes from a page you did not write.

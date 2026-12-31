@@ -1,3 +1,9 @@
+## 0.1.79 — 2026-12-31 (npm luckiest-co 1.0.80)
+
+- model-router 2.4.0: standard tasks use Claude Sonnet 5.6 and heavy tasks use Claude Opus 5.6. Light stays on Haiku 5.5. The server's model hints match (#303).
+- research 1.5.1: the crop command works when pixelrag was installed with `uv tool` or `pipx` (#306).
+- marketingskills (#302), emilkowalski/skills (#304) and Agent-Reach (#305): nothing to port, pinned.
+
 ## 0.1.78 — 2026-12-15 (npm luckiest-co 1.0.79)
 
 - video-studio-recreate 1.4.0: video cloner. Labels how each shot was made with evidence, generates only the shots that need AI, groups shots that share people and a set, takes a swap list, and adds `compare.mjs` for a side-by-side check. Triggers on "clone this video". Ideas from JuneYaooo/rea-video (Apache-2.0).

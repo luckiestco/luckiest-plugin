@@ -1,5 +1,8 @@
 # Changelog — luckiest-research
 
+## 1.5.1 - 2026-12-31
+- The crop command runs through `uv run --with pillow`. A bare `python3` has no Pillow when pixelrag was installed with `uv tool` or `pipx`. From StarTrail-org/PixelRAG (562130c, #306); their `pixelshot crop` is not in the released 0.4.0. Panniantong/Agent-Reach (6b0b283, #305) reviewed, nothing ported.
+
 ## 1.5.0 - 2026-11-12
 - From Panniantong/Agent-Reach (14c2134, MIT): stop a source on a rate limit, captcha, or login wall instead of retrying with another account or tool; a network error is not a login wall; check body, comments, and transcripts separately and list snippet-only sources as partial. PixelRAG (16f35e5) reviewed, nothing ported.
 
