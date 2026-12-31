@@ -1,3 +1,7 @@
+## 0.1.78 — 2026-12-15 (npm luckiest-co 1.0.79)
+
+- video-studio-recreate 1.4.0: video cloner. Labels how each shot was made with evidence, generates only the shots that need AI, groups shots that share people and a set, takes a swap list, and adds `compare.mjs` for a side-by-side check. Triggers on "clone this video". Ideas from JuneYaooo/rea-video (Apache-2.0).
+
 ## 0.1.77 — 2026-12-15 (npm luckiest-co 1.0.78)
 
 - coder-finishing-a-branch 1.3.0: never deletes files that were never committed. It lists them, asks, and keeps the worktree when there is no answer. From obra/superpowers v7.1.0 (#296).

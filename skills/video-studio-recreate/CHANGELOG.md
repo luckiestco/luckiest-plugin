@@ -1,5 +1,16 @@
 # Changelog — luckiest-video-studio-recreate
 
+## 1.4.0 — 2026-12-15
+- Step 2 labels how each shot was made (filmed, AI, avatar, 3D, code, screen
+  recording, still, and more) with evidence, using `references/how-made.md`.
+- Only shots that need AI are generated. Code, screen, and still shots are listed
+  under "Not generated" with a cheaper way to make them.
+- Shots that share people and a set are grouped into one generation, even when
+  they are apart in the edit. Takes a swap list.
+- New `scripts/compare.mjs` plays the source and the remake side by side.
+- Triggers on "clone this video" and "how was this video made".
+- Ideas ported from JuneYaooo/rea-video (Apache-2.0). No code copied.
+
 ## 1.3.0 — 2026-10-08
 - Step 1 runs `luckiest-video-watcher` in study mode for the transcript and sound
   notes that feed each shot's audio and on-screen text.
