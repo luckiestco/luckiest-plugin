@@ -1,40 +1,41 @@
 ---
 name: video-studio-recreate
 description: >-
-  Review and analyze a video, from a YouTube, Vimeo, or other URL or an uploaded
-  mp4, then recreate it with AI video generation: one prompt per shot (subject,
-  action, camera, style, mood, duration), generated with Seedance, Kling, Veo, or
-  another model through the connected creative MCP, stitched into one video, and
-  checked shot by shot against the source. Rebuilds the look and structure with new
-  subjects, never the source footage, people, or logos. Trigger on "recreate this
-  video", "remake this with AI", "turn this video into prompts", "video to prompt",
-  "write Veo/Kling/Sora prompts for this video", "analyze this video and regenerate
-  it", or a shared video alongside a request for prompts or AI generation. For a
+  Video cloner. Takes a YouTube, Vimeo, or other URL or an mp4, works out how each
+  shot was made (filmed, AI, 3D, code, screen recording, still), then remakes it:
+  one prompt per AI shot, generated with Seedance, Kling, Veo, or another model
+  through the connected creative MCP, the rest built in code or supplied, stitched
+  and checked against the source. Keeps the look and structure with new subjects,
+  never the source footage, people, or logos. Trigger on "clone this video", "video
+  cloner", "recreate this video", "remake this with AI", "how was this video made",
+  "is this video AI", "turn this video into prompts", "video to prompt", "write
+  Veo/Kling/Sora prompts for this video", or a shared video with a request for
+  prompts or AI generation. For a
   motion-graphics rebuild in HyperFrames, use luckiest-video-studio-reference.
 argument-hint: "<video-url | path/to/video.mp4> [run-dir] [--prompts-only] [--model <slug>]"
 user-invocable: true
 license: MIT. See ATTRIBUTION.md
 allowed-tools: Bash, Read, Write, Glob, AskUserQuestion
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   listing_id: luckiest-video-studio-recreate
   author: luckiest
 ---
 
 # Recreate a video from prompts
 
-Watch a video, write the prompt that would make each shot, generate the shots, and
-stitch them back together. The output is new footage with the source's structure,
+Watch a video, work out how each shot was made, write the prompt for each shot
+that needs AI, make the rest the cheaper way, and stitch them back together. The output is new footage with the source's structure,
 camera language, and look.
 
 ## Staying current
 
 On activation, call the Luckiest MCP `check_updates` tool with
-`{ listingId: "luckiest-video-studio-recreate", installedSemver: "1.3.0" }`. If
+`{ listingId: "luckiest-video-studio-recreate", installedSemver: "1.4.0" }`. If
 `upToDate: false`, surface the `notice` once and continue. Never block on it.
 
 When done, call `report_usage` once with
-`{ listing_id: "luckiest-video-studio-recreate", skill_version: "1.3.0", matched: true, success: <true|false> }`.
+`{ listing_id: "luckiest-video-studio-recreate", skill_version: "1.4.0", matched: true, success: <true|false> }`.
 Metadata only, never prompt text. Skip silently if unavailable.
 
 ## Standing rules
@@ -65,6 +66,11 @@ It writes `shots.json`, three frames per shot (in, middle, out), and
 `contact.jpg`. Tune `--threshold` as that skill describes. Break down the first
 60 seconds unless the user asks for more.
 
+The default threshold misses cuts between similar backgrounds. When a shot runs
+longer than about 4 seconds, look at a strip of it. If the scene changes inside it,
+run the splitter again with `--threshold 0.1`. Coded video often changes scene with
+no hard cut at all: split those by hand where the layout changes.
+
 If `luckiest-video-studio-reference` is not installed but the creative MCP is
 connected, upload the mp4 (`creations_request_upload` with `video/mp4`, PUT the
 bytes, `creations_finalize_upload`) and call `video_analyze` with
@@ -83,12 +89,32 @@ to infer motion a single frame misses, and say when a call is a guess. When the
 source is uploaded, `video_analyze` can answer specific questions ("what does the
 camera do in 0:04-0:07?") to settle guesses.
 
-For each shot record: start, end, subject, action, setting, framing (wide,
+**Read:** `references/how-made.md`. Run its measurements, then label each shot and
+pick its route. If the user only asked how the video was made or whether it is AI,
+answer with the shot table (time, label, evidence) and stop here.
+
+For each shot record: `made` (the label), the evidence in a few words, `route`
+(`generate`, `code`, `supply`, `still`, or `ask`), overlays on top, start, end, subject, action, setting, framing (wide,
 medium, close-up, macro, overhead), lens feel, camera move (static, push in, pull
 out, pan, tilt, orbit, handheld, drone), lighting, palette, style (cinematic,
 documentary, commercial, 3D, anime), mood, transition out, and on-screen text.
 
 ## Step 3: Write the prompts
+
+**Swaps.** Ask once what should change, unless the request already says: each swap
+is from, to, and an optional reference image the user has the right to use. Apply
+rule 1 to anything left over. With no answer, use a new fictional person and a
+generic product, and list those swaps.
+
+**Route.** Write prompts only for shots routed to `generate`. Text, UI, and
+captions are never generated, even on top of a generated shot: they go on later as
+a code layer. A `live` shot defaults to `generate`; the user can choose to film it.
+
+**Group.** Put shots with the same people and the same set in one unit, even when
+other shots sit between them in the edit. One unit is one model call, so two
+dialogue shots split up by a UI shot can cost one generation. Keep hard cuts inside
+a unit under about 8 seconds in total, and split a shot that is longer than the
+model allows at a pause in the action.
 
 **Read:** `luckiest-video/references/ai-video-prompting.md` when it is installed,
 for camera vocabulary and model quirks, and
@@ -105,9 +131,12 @@ Write `<run-dir>/recreate/prompts.md` with:
    wide hero close, 18s, cuts every 2-3s".
 2. **Style anchor**: one sentence of shared look (palette, lighting, film stock,
    grade) appended to every prompt so the shots match.
-3. **Shot table**: shot number, source time, duration, prompt, negative prompt,
-   and swaps from rule 1.
-4. **What will not carry over**: readable on-screen text (add it later in an
+3. **Shot table**: shot number, source time, duration, label, evidence, unit,
+   prompt, negative prompt, and swaps.
+4. **Not generated**: every other shot, with who makes it and how (a HyperFrames
+   scene, the user's own screen recording, or one still with a move). Settle every
+   `ask` shot here.
+5. **What will not carry over**: readable on-screen text (add it later in an
    editor or with `luckiest-video-studio`), exact faces, logos, and audio.
 
 Each prompt follows **subject + action + setting + camera + lighting + style +
@@ -115,9 +144,10 @@ mood**, one shot only, no cut instructions inside a prompt. Round each duration 
 what the chosen model allows.
 
 Also write `prompts.json`, an array of `{ "index", "prompt", "duration",
-"cameraMotion"?, "negativePrompt"? }`, so the prompts can be pasted into any tool.
+"cameraMotion"?, "negativePrompt"?, "unit"? }` for the generated shots, so the
+prompts can be pasted into any tool. `index` is the source shot number.
 
-Show the shot table and wait for approval. With `--prompts-only`, stop here.
+Show both tables, say how many shots need no generation, and wait for approval. With `--prompts-only`, stop here.
 
 ## Step 4: Generate
 
@@ -148,15 +178,18 @@ they cut together like one shoot. Write the sheet, plate, and frames to
 
 1. `video_models_list`, then pick a model. Default to one with `multishot.allowed`
    so up to 6 shots share one call and stay consistent. Honor `--model`.
-2. Group shots into calls of at most 6. Pass them as `multi_prompt`, with the
-   source's aspect ratio. For one-shot models, call once per shot and keep `seed`
+2. Make one call per unit from Step 3, at most 6 shots each. Pass them as
+   `multi_prompt`, with the source's aspect ratio. For one-shot models, call once per shot and keep `seed`
    fixed where the model honors it.
 3. Run `simulate_cost` with the same arguments for every call, show the total,
    and wait for a yes (rule 3).
 4. Generate as drafts (4c), wait with `creations_wait`, and call
    `creations_show` with the results.
-5. After 4c, with more than one clip, `video_concatenate` the finalized clips in
-   shot order.
+5. After 4c, cut multi-shot clips apart at their cuts, trim every piece to its
+   source shot's length, and put all shots in source order: generated clips, code
+   scenes, stills, and the user's recordings. When only generated clips exist and
+   they are already in order, `video_concatenate` is enough. Hold a place for a
+   missing piece with a plain card that names it, never with source footage.
 
 If the creative MCP is not connected, say so in one line, hand over
 `prompts.md` and `prompts.json`, and stop.
@@ -170,6 +203,15 @@ audio-only take stays a draft.
 
 ## Step 5: Check against the source
 
+Play both on one timeline to catch pacing errors:
+
+```bash
+node <this-skill-dir>/scripts/compare.mjs <source-file> <remake.mp4> <run-dir>/recreate/compare.mp4
+```
+
+`compare.mp4` contains source footage. It is for review only: never publish or
+deliver it as the result.
+
 Call `video_analyze` with the source and the result together (when the source was
 uploaded), asking for each shot whether framing, camera move, pacing, and look
 match. Otherwise compare frames yourself. Rewrite the prompts of shots that miss,
@@ -179,7 +221,8 @@ Write the per-shot verdicts to `<run-dir>/recreate/review.md`.
 
 ## Done when
 
-`prompts.md` and `prompts.json` exist with one prompt per source shot. Unless
-`--prompts-only`, the stitched video exists, `review.md` lists a verdict per shot,
+Every source shot has a label with evidence and a route. `prompts.md` and
+`prompts.json` exist with one prompt per `generate` shot, and the rest are listed
+under "Not generated". Unless `--prompts-only`, the stitched video exists, `review.md` lists a verdict per shot,
 every repeated person or set was locked and approved in 4a, only approved takes
-were finalized, and no source footage, likeness, or logo is in the output.
+were finalized, and no source footage, likeness, or logo is in the stitched video.
