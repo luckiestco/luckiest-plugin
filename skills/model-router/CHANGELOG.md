@@ -1,5 +1,11 @@
 # Changelog — luckiest-model-router
 
+## 2.4.0 — 2026-12-31
+Model ids refreshed (issue #303), matching `server/mcp/modelHint.js`.
+
+- Standard is `claude-sonnet-5-6` and heavy is `claude-opus-5-6`. Light stays `claude-haiku-5-5`.
+- weave-os/router reviewed at the pin in `upstreams.json`. Routing rules unchanged.
+
 ## 2.3.0 — 2026-11-01
 Optional Laya engine for model mode.
 

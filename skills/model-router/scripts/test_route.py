@@ -51,7 +51,7 @@ class RouteTask(unittest.TestCase):
     def test_anthropic_ids_match_server(self):
         # must match server/mcp/modelHint.js MODELS.anthropic
         self.assertEqual(route.PROVIDER_MODELS["anthropic"],
-                         {"light": "claude-haiku-5-5", "standard": "claude-sonnet-5-5", "heavy": "claude-opus-5-5"})
+                         {"light": "claude-haiku-5-5", "standard": "claude-sonnet-5-6", "heavy": "claude-opus-5-6"})
 
 
 def laya_ans(score, conf=0.9, tools=0.1, sensitive=0.1):
